@@ -319,13 +319,14 @@ button:disabled{cursor:default}
 }
 
 /* ---------- 练功房（首页工具区） ---------- */
-.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tool-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 16px 14px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 3px 0 var(--ink);font-family:inherit}
 .tool-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .tool-card .t-ico{width:34px;height:34px;border-radius:10px;background:var(--tsoft);display:flex;align-items:center;justify-content:center;font-size:19px;border:1.5px solid var(--ink)}
 .tool-card .t-name{font-size:15.5px;font-weight:800}
 .tool-card .t-desc{font-size:12px;color:var(--ink-2);font-weight:600;line-height:1.45}
 .tool-card .t-stat{font-size:12px;font-weight:800;color:var(--taccent)}
+@media(max-width:900px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.tool-grid{grid-template-columns:1fr}.seg button{padding:7px 11px;font-size:13px;white-space:nowrap}}
 
 /* ---------- 听写 ---------- */
@@ -418,6 +419,40 @@ button:disabled{cursor:default}
 .cloud-status{font-size:13px;color:var(--ink-2);margin-top:6px}
 .cloud-status.ok{color:var(--jade-deep)}
 .cloud-status.bad{color:var(--red)}
+
+/* ---------- 课文点读（小剧场） ---------- */
+.point-scene{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 rgba(38,50,75,.14);padding:22px 18px 18px;margin-top:14px;overflow:hidden}
+.point-scene::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--psoft) 0%,transparent 52%);pointer-events:none}
+.point-scene>*{position:relative}
+.point-deco{position:absolute;font-size:25px;opacity:.45;pointer-events:none;animation:floaty 4s ease-in-out infinite}
+.point-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.point-scene-ico{width:46px;height:46px;border-radius:14px;background:var(--psoft);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:25px;flex:none}
+.point-title-row h3{margin:0;font-size:17.5px;font-weight:800;line-height:1.4}
+.point-scene-sub{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-top:2px;line-height:1.5}
+.point-progress-row{display:flex;align-items:center;gap:10px;margin:15px 0 2px;font-size:13px;font-weight:800;white-space:nowrap}
+.point-progress{flex:1;height:12px;border-radius:8px;background:var(--psoft);border:1.5px solid var(--ink);overflow:hidden}
+.point-progress span{display:block;height:100%;background:var(--paccent);transition:width .3s ease}
+.point-tts-note{font-size:12.5px;color:var(--ink-2);font-weight:600;margin:6px 0 0;line-height:1.6}
+.point-lines{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.point-line{position:relative;display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--line-strong);padding:12px 14px;font-family:inherit;font-size:15.5px;line-height:1.75;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .12s ease, box-shadow .12s ease, background .2s ease}
+.point-line:hover{transform:translateY(-1px)}
+.point-line:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line-strong)}
+.point-line.lit{background:var(--plite);border-color:var(--paccent)}
+.point-line .p-no{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+.point-line.lit .p-no{background:var(--paccent);color:#fff}
+.point-line .p-txt{flex:1;min-width:0}
+.point-note{display:block;margin-top:8px;background:#FFF6D9;border:1.5px dashed var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.65;color:var(--ink-2)}
+.point-note b{color:var(--paccent);margin-right:4px}
+.point-star{position:absolute;right:12px;top:-4px;font-size:19px;animation:pointPop .8s ease forwards;pointer-events:none}
+@keyframes pointPop{0%{transform:translateY(6px) scale(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-26px) scale(1.15);opacity:0}}
+.point-praise{margin-top:14px;min-height:36px;display:flex;align-items:center;justify-content:center}
+.point-praise span{background:var(--paccent);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(38,50,75,.2);animation:pointPop2 .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pointPop2{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.point-done-banner{margin-top:14px;background:var(--psoft);border:2px solid var(--ink);border-radius:16px;padding:14px;text-align:center;animation:pointPop2 .4s cubic-bezier(.2,1.4,.4,1) both}
+.point-done-banner b{font-size:16.5px}
+.point-done-banner p{margin:4px 0 0;font-size:13px;color:var(--ink-2);font-weight:600;line-height:1.6}
+.point-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* ---------- animations ---------- */
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
@@ -1121,8 +1156,72 @@ var READS = [
 ];
 
 /* ============================================================
-   口语交际情景题（每单元 1 题）
+   课文点读（小剧场）：句子拆分 + 每句“小发现”知识点
+   选段供点读练习，个别字句可能与课本略有出入
    ============================================================ */
+var POINTS = [
+  {u:'u1', ico:'🦋', scene:'春天的田野上空', deco:['🌸','🦋','🌿'], title:'《燕子》选段', tip:'点一点句子就能听朗读，把整篇全部点亮吧！', lines:[
+    {s:'一身乌黑的羽毛，一双剪刀似的尾巴，一对轻快有力的翅膀，凑成了活泼可爱的小燕子。', note:'把尾巴比作剪刀，这就是“比喻”。'},
+    {s:'微风吹拂着千万条才展开带黄色的嫩叶的柳丝。', note:'“吹拂”就是轻轻地吹，春风可温柔啦。'},
+    {s:'青的草，绿的芽，各色鲜艳的花，都像赶集似的聚拢来。', note:'花草树木“赶集”，是把它们当作人来写，叫“拟人”。'},
+    {s:'燕子带着它剪刀似的尾巴，斜着身子在天空中掠过，“唧”的一声，已经由这边的稻田飞到那边的高柳下了。', note:'“掠过”写出了燕子飞得又轻又快。'},
+    {s:'几对燕子飞倦了，落在电线上。', note:'小燕子里也有“飞倦了”的时候，读时可以放慢一点。'},
+    {s:'停着的燕子成了音符，谱出一支正待演奏的春天的赞歌。', note:'电线是五线谱，燕子是音符，想象真奇妙！'}
+  ]},
+  {u:'u2', ico:'🦌', scene:'清晨的池塘边', deco:['🌳','💧','🪷'], title:'《鹿角和鹿腿》选段', tip:'用欣赏的语气读鹿的话，再看看故事教会我们什么。', lines:[
+    {s:'池水清清的，像一面镜子。', note:'把池水比作镜子，一下子就写出了水的清。'},
+    {s:'鹿摆摆身子，水中的倒影也跟着摆动。', note:'“倒影”就是映在水里的影子。'},
+    {s:'“啊！我的身段多么匀称，我的角多么精美别致，好像两束美丽的珊瑚！”', note:'把鹿角比作珊瑚，读的时候要读得美滋滋的。'},
+    {s:'正当鹿灰心丧气的时候，一头狮子悄悄地向她逼近。', note:'故事在这里转弯啦，声音可以压低一些。'},
+    {s:'鹿用尽全身力气，使劲一扯，才把两只角从树枝中挣脱出来，然后拼命向前奔去。', note:'危急时刻，救了鹿的是那两条不好看的腿。'},
+    {s:'美丽的鹿角差点送了命，可难看的鹿腿让她狮口逃生。', note:'漂亮的东西不一定有用，实用的东西才最珍贵。'}
+  ]},
+  {u:'u3', ico:'🐠', scene:'神秘的深海之旅', deco:['🫧','🐟','🪸'], title:'《海底世界》选段', tip:'读得轻一些、慢一些，像在悄悄探索海底的秘密。', lines:[
+    {s:'你可知道，大海深处是怎样的吗？', note:'这是一个问句，用来引起我们的好奇。'},
+    {s:'海面上波涛澎湃的时候，海底依然很宁静。', note:'“依然”就是“仍然、还是”的意思。'},
+    {s:'在这一片黑暗的深海里，却有许多光点像闪烁的星星。', note:'把发光的鱼比作星星，多美呀！'},
+    {s:'海底的动物，各有各的活动方法。', note:'这一句叫“总起句”，后面的句子都围绕它来写。'},
+    {s:'海参靠肌肉伸缩爬行，每小时只能前进四米。', note:'用具体的数字写慢，这叫“列数字”。'},
+    {s:'梭子鱼每小时能游几十千米，攻击其他动物的时候，比普通的火车还快。', note:'拿火车作比较，梭子鱼的速度一下就知道了。'}
+  ]},
+  {u:'u4', ico:'🌉', scene:'千年古桥之上', deco:['🏯','🐉','🧱'], title:'《赵州桥》选段', tip:'读得沉稳清楚，读出这座桥的了不起。', lines:[
+    {s:'河北省赵县的洨河上，有一座世界闻名的石拱桥，叫安济桥，又叫赵州桥。', note:'“世界闻名”说明全世界都知道它。'},
+    {s:'这座桥是隋朝的石匠李春设计并参加建造的，到现在已经有一千四百多年了。', note:'列数字：一千四百多年，多坚固呀！'},
+    {s:'赵州桥非常坚固。桥身两侧有拱形的小桥洞，大桥洞顶上的左右两边，还各有两个小桥洞。', note:'先写“坚固”，再具体说，这样有理有据。'},
+    {s:'这种设计，在建桥史上是一个创举。', note:'“创举”就是从来没有过的了不起的做法。'},
+    {s:'桥面两侧有石栏，栏板上雕刻着精美的图案。', note:'“雕刻”是在石头上刻出图案，古人手真巧。'},
+    {s:'这些龙有的相互缠绕，有的嘴里吐出水花，还有的抵着身子，好像都在游动，真像活了一样。', note:'“有的……有的……还有的……”把图案写具体啦。'}
+  ]},
+  {u:'u5', ico:'🌳', scene:'奇妙的树上小屋', deco:['🍃','🐦','☁️'], title:'《我变成了一棵树》选段', tip:'读出愿望实现的惊喜，想象一下树上会发生什么。', lines:[
+    {s:'我真希望变成一棵树，这样就没人在你玩的时候叫你吃饭了。', note:'玩得正开心时被叫去吃饭，你是不是也这么想过？'},
+    {s:'我心里想着，就觉得身上痒痒的，低头一看，发现自己变成了一棵树！', note:'“痒痒的”这个小细节，让变身变得真神奇。'},
+    {s:'我变成了一棵长满各种形状鸟窝的树：三角形、正方形、长方形、圆形、椭圆形、菱形……', note:'鸟窝还有这么多形状，想象真大胆！'},
+    {s:'小动物们一个个住进了鸟窝里，就像住进了自己的小房间。', note:'把鸟窝比作小房间，小动物们住得多舒服。'},
+    {s:'哎，到了吃饭的时候，我才想起来，自己已经变成了一棵树。', note:'变成树也有小烦恼，故事就是这样有趣。'}
+  ]},
+  {u:'u6', ico:'🫧', scene:'阳光洒满的院子', deco:['☀️','🧼','🌻'], title:'《肥皂泡》选段', tip:'轻柔、缓慢地读，像看着泡泡慢慢飞远。', lines:[
+    {s:'小的时候，游戏的种类很多，其中我最爱玩的是吹肥皂泡。', note:'开头的“其中”告诉我们，肥皂泡是最爱的游戏。'},
+    {s:'把用剩的碎肥皂放在一只小木碗里，加上点水，和弄和弄，使它溶化。', note:'“和弄和弄”就是搅拌，读起来多有味道。'},
+    {s:'然后用一支竹笔套管，蘸上那黏稠的肥皂水，慢慢地吹起一个网球大小的泡。', note:'“放、加、和弄、蘸、吹”，动作一步一步写得多清楚。'},
+    {s:'这肥皂泡很圆满，很自由，很透明，很美丽。', note:'四个“很”连着用，把喜爱的心情写出来啦。'},
+    {s:'目送着她们，我心里充满了快乐、骄傲与希望。', note:'“目送”就是眼睛一直送着泡泡飞远。'}
+  ]},
+  {u:'u7', ico:'🌇', scene:'傍晚火红的天空', deco:['☁️','🔥','🐕'], title:'《火烧云》选段', tip:'“烧”“红彤彤”读得饱满一些，读出满天云霞的气势。', lines:[
+    {s:'晚饭过后，火烧云上来了。霞光照得小孩子的脸红红的。', note:'连小孩的脸都被照红了，霞光多厉害。'},
+    {s:'天空的云从西边一直烧到东边，红彤彤的，好像是天空着了火。', note:'一个“烧”字，云彩好像活了起来。'},
+    {s:'这地方的火烧云变化极多，一会儿红彤彤的，一会儿金灿灿的，一会儿半紫半黄，一会儿半灰半百合色。', note:'“一会儿……一会儿……”写出了颜色变化多。'},
+    {s:'忽然又来了一条大狗。那条狗十分凶猛，在向前跑，后边似乎还跟着好几条小狗。', note:'把云想象成狗，观察加想象，写得真活。'},
+    {s:'可是一转眼就变了，再也找不着了。', note:'“一转眼”就是时间很短，变得真快呀。'}
+  ]},
+  {u:'u8', ico:'🌙', scene:'深夜的山村小屋', deco:['🐎','🏮','🌧️'], title:'《漏》选段', tip:'用害怕、气喘吁吁的语气读老虎和贼的话，读出故事的滑稽。', lines:[
+    {s:'从前，有一座山，山上住着一户人家，家里养着一头胖驴。', note:'故事开头先讲清楚“在哪儿、有谁”。'},
+    {s:'老公公说：“我什么都不怕，就怕漏！”老婆婆说：“我什么都不怕，就怕漏！”', note:'夫妻俩说的一样，误会马上就要开始啦。'},
+    {s:'老虎和贼听了，都大吃一惊：“‘漏’是什么？比我还厉害？”', note:'“大吃一惊”写出他们心里特别害怕。'},
+    {s:'老虎和贼都吓坏了：“‘漏’哇‘漏’哇，越听越像！”', note:'读这句可以加快语速，读出慌慌张张的样子。'},
+    {s:'他们谁也不知道：人家老婆婆说的“漏”，其实就是屋顶漏雨。', note:'知道真相后再读一遍，是不是觉得很好笑？'}
+  ]}
+];
+
 var ORALS = [
   {u:'u1', scene:'班里讨论“春游去哪儿玩”，你想推荐去植物园，怎么说最合适？', opts:['“我觉得去植物园好！那儿有很多春天开的花，还能边看边记观察日记，请大家考虑我的建议。”','“必须去植物园，别的地方都不行！”','“去哪儿都行，随便。”'], ans:0, exp:'表达想法要说出理由，用“我觉得……因为……”的句式，语气友善，把决定权留给大家。'},
   {u:'u2', scene:'同桌想模仿动画片里的危险动作，你会怎么劝他？', opts:['“这个动作有危险，容易受伤，我们玩别的吧，我陪你。”','“你别玩，我告老师！”','“爱玩就玩，不管我的事。”'], ans:0, exp:'劝告要讲清楚危害，语气真诚不指责，再给一个替代方案，别人才容易听进去。'},
@@ -1214,7 +1313,7 @@ function getActiveProfile(){
 
 function defaultState(){
   return {v:1, sound:true, units:{}, wrong:[], wrongLog:{}, streak:{last:'', count:0, best:0},
-    dict:{wrong:{}, count:0}, read:{count:0, log:[]}, notes:[]};
+    dict:{wrong:{}, count:0}, read:{count:0, log:[]}, notes:[], dot:{}};
 }
 function mergeState(base, s){
   if(!s || typeof s !== 'object') return base;
@@ -1236,6 +1335,17 @@ function mergeState(base, s){
     if(Array.isArray(s.read.log)) base.read.log = s.read.log.filter(function(x){ return x && typeof x.d === 'string'; }).slice(-200);
   }
   if(Array.isArray(s.notes)) base.notes = s.notes.filter(function(x){ return x && typeof x.text === 'string'; });
+  if(s.dot && typeof s.dot === 'object' && !Array.isArray(s.dot)){
+    var d2 = {};
+    Object.keys(s.dot).forEach(function(k){
+      var v = s.dot[k];
+      if(v && Array.isArray(v.lit)){
+        d2[k] = {lit: v.lit.filter(function(x){ return typeof x === 'number' && x >= 0 && x < 60; }).slice(0, 60),
+                 t: typeof v.t === 'string' ? v.t : '', n: Number(v.n) || 0};
+      }
+    });
+    base.dot = d2;
+  }
   return base;
 }
 var profiles = loadProfiles();
@@ -1566,8 +1676,14 @@ function homeHTML(){
     '<div class="unit-grid">' + cards + '</div>' +
   '</section>' +
   '<section class="map">' +
-    '<div class="section-head"><h2>练功房</h2><span>听写 · 朗读 · 写作</span></div>' +
+    '<div class="section-head"><h2>练功房</h2><span>点读 · 听写 · 朗读 · 写作</span></div>' +
     '<div class="tool-grid">' +
+      '<button type="button" class="tool-card" style="--taccent:#7A4CB8;--tsoft:#EDE6FA" data-act="open-point">' +
+        '<span class="t-ico" aria-hidden="true">📖</span>' +
+        '<span class="t-name">课文点读</span>' +
+        '<span class="t-desc">走进课文小剧场，点一点句子就朗读，点亮整篇有奖励。</span>' +
+        '<span class="t-stat">已点亮 ' + pointDoneCount() + ' / 8 篇</span>' +
+      '</button>' +
       '<button type="button" class="tool-card" style="--taccent:#237C6D;--tsoft:var(--jade-soft)" data-act="open-dict">' +
         '<span class="t-ico" aria-hidden="true">🔊</span>' +
         '<span class="t-name">听写小达人</span>' +
@@ -2572,6 +2688,113 @@ function dictHTML(){
 }
 
 /* ============================================================
+   练功房 0：课文点读（小剧场）
+   ============================================================ */
+var pointUnit = null;
+var pointLitNew = -1;   // 刚点亮的句子索引（用于星星动画）
+var pointPraise = '';   // 当前的鼓励语
+
+function pointUnitIds(){
+  return POINTS.map(function(p){ return p.u; }).filter(function(u){ return !!UNIT_MAP[u]; });
+}
+function pointData(u){
+  for(var i=0;i<POINTS.length;i++){ if(POINTS[i].u === u) return POINTS[i]; }
+  return null;
+}
+function pointLitArr(u){
+  var d = state.dot[u];
+  return (d && Array.isArray(d.lit)) ? d.lit.slice() : [];
+}
+function pointDoneCount(){
+  var n = 0;
+  POINTS.forEach(function(p){ if(pointLitArr(p.u).length >= p.lines.length) n++; });
+  return n;
+}
+var POINT_PRAISES = ['你点亮了一句话！✨','小耳朵真灵！👂','读得真专注！','又收集了一句好句！','你的小手指真勤快！','了不起，继续点亮！','这一句读起来真好听！'];
+function pointClick(u, idx){
+  var p = pointData(u);
+  if(!p || isNaN(idx) || idx < 0 || idx >= p.lines.length) return;
+  var lit = pointLitArr(u);
+  var isNew = lit.indexOf(idx) === -1;
+  var completed = false;
+  if(isNew){
+    lit.push(idx);
+    if(!state.dot[u]) state.dot[u] = {lit:[], t:'', n:0};
+    state.dot[u].lit = lit;
+    completed = lit.length >= p.lines.length;
+    if(completed){
+      state.dot[u].n = (Number(state.dot[u].n) || 0) + 1;
+      state.dot[u].t = todayStr();
+      touchStreak();
+    }
+    saveState();
+    pointLitNew = idx;
+    pointPraise = completed ? '太棒了！整篇点亮成功！🎉' : POINT_PRAISES[Math.floor(Math.random() * POINT_PRAISES.length)];
+    sfx(completed ? 'win' : 'pop');
+    if(completed) launchConfetti();
+  } else {
+    pointLitNew = -1;
+    pointPraise = '再听一遍也很棒！';
+    sfx('click');
+  }
+  if(TTS.ok) TTS.speak(p.lines[idx].s, false);
+  render();
+}
+function pointHTML(){
+  var units = pointUnitIds();
+  var u = pointUnit && pointData(pointUnit) ? pointUnit : units[0];
+  var p = pointData(u);
+  var meta = UNIT_MAP[u];
+  var lit = pointLitArr(u);
+  var total = p.lines.length;
+  var done = lit.length;
+  var allDone = done >= total;
+  var times = state.dot[u] ? (Number(state.dot[u].n) || 0) : 0;
+  var tabs = POINTS.filter(function(x){ return !!UNIT_MAP[x.u]; }).map(function(x){
+    var on = x.u === u;
+    var full = pointLitArr(x.u).length >= x.lines.length;
+    return '<button type="button" class="learn-tab' + (on ? ' on' : '') + '" data-act="point-unit" data-id="' + x.u + '"' + (on ? ' aria-current="true"' : '') + '>' + UNIT_MAP[x.u].no + ' ' + esc(UNIT_MAP[x.u].name) + (full ? ' 🌟' : '') + '</button>';
+  }).join('');
+  var decos = p.deco.map(function(d, i){
+    return '<span class="point-deco" style="top:' + (8 + (i % 2) * 7) + '%;right:' + (4 + i * 9) + '%;animation-delay:' + (i * 0.7) + 's" aria-hidden="true">' + d + '</span>';
+  }).join('');
+  var lines = p.lines.map(function(ln, i){
+    var isLit = lit.indexOf(i) !== -1;
+    var star = (pointLitNew === i) ? '<span class="point-star" aria-hidden="true">⭐</span>' : '';
+    return '<button type="button" class="point-line' + (isLit ? ' lit' : '') + '" data-act="point-line" data-i="' + i + '" aria-label="点读第' + (i + 1) + '句"' + (isLit ? ' aria-pressed="true"' : '') + '>' +
+      '<span class="p-no" aria-hidden="true">' + (isLit ? '✓' : (i + 1)) + '</span>' +
+      '<span class="p-txt">' + esc(ln.s) +
+        (isLit && ln.note ? '<span class="point-note"><b>💡 小发现</b>' + esc(ln.note) + '</span>' : '') +
+      '</span>' + star +
+    '</button>';
+  }).join('');
+  var scene = '<div class="point-scene" style="--paccent:' + meta.accent + ';--psoft:' + meta.soft + ';--plite:' + meta.soft + '">' +
+      decos +
+      '<div class="point-title-row">' +
+        '<span class="point-scene-ico" aria-hidden="true">' + p.ico + '</span>' +
+        '<span><h3>' + esc(p.title) + ' · ' + esc(p.scene) + '</h3><span class="point-scene-sub">' + esc(p.tip) + '</span></span>' +
+      '</div>' +
+      '<div class="point-progress-row"><span>已点亮 ' + done + ' / ' + total + ' 句</span><span class="point-progress" aria-hidden="true"><span style="width:' + Math.round(done / total * 100) + '%"></span></span></div>' +
+      (!TTS.ok ? '<p class="point-tts-note">这台浏览器暂时不能发音：点句子会点亮并显示“小发现”，请爸爸妈妈读给你听。</p>' : '') +
+      '<div class="point-lines">' + lines + '</div>' +
+      (pointPraise ? '<div class="point-praise" aria-live="polite"><span>' + esc(pointPraise) + '</span></div>' : '<div class="point-praise" aria-live="polite"></div>') +
+      (allDone ? '<div class="point-done-banner"><b>🏆 整篇点亮！你获得了「点读小星星」！</b><p>' + (times > 1 ? '已经点亮过 ' + times + ' 次啦，每次点读都会有新发现。' : '每一句都能点开再听，听多了语感就越来越好。') + '</p></div>' : '') +
+      '<div class="point-actions">' +
+        (TTS.ok ? '<button type="button" class="btn ghost" data-act="point-all">🔊 整段连读</button>' : '') +
+        (allDone ? '<button type="button" class="btn ghost" data-act="point-reset">🔄 重新点亮这篇</button>' : '') +
+        '<button type="button" class="btn ghost" data-act="point-back">收起小剧场</button>' +
+      '</div>' +
+    '</div>';
+  return '<header class="quiz-top">' +
+      '<button type="button" class="back-btn" data-act="home">← 地图</button>' +
+      '<div class="quiz-title">课文点读 · 小剧场</div>' +
+      '<span style="width:74px;flex:none" aria-hidden="true"></span>' +
+    '</header>' +
+    '<div class="learn-tabs" role="tablist" aria-label="选择课文">' + tabs + '</div>' +
+    scene;
+}
+
+/* ============================================================
    练功房 2：朗读打卡 · 口语交际
    ============================================================ */
 function recSupported(){
@@ -2802,6 +3025,7 @@ function render(){
   else if(view === 'review'){ app.innerHTML = reviewHTML(); }
   else if(view === 'learn'){ app.innerHTML = learnHTML(); }
   else if(view === 'dict'){ app.innerHTML = dictHTML(); }
+  else if(view === 'point'){ app.innerHTML = pointHTML(); }
   else if(view === 'speak'){ app.innerHTML = speakHTML(); }
   else if(view === 'writing'){ app.innerHTML = writingHTML(); }
 }
@@ -2959,6 +3183,64 @@ document.addEventListener('click', function(e){
   if(act === 'close-parent'){
     sfx('click');
     closeParent();
+    return;
+  }
+  if(act === 'open-point'){
+    sfx('click');
+    if(!pointUnit || !pointData(pointUnit)) pointUnit = pointUnitIds()[0];
+    pointLitNew = -1;
+    pointPraise = '';
+    view = 'point';
+    session = null;
+    lastResult = null;
+    recCleanup();
+    TTS.stop();
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return;
+  }
+  if(act === 'point-unit'){
+    var pu = el.getAttribute('data-id');
+    if(pu && pointData(pu)){
+      pointUnit = pu;
+      pointLitNew = -1;
+      pointPraise = '';
+    }
+    sfx('click');
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return;
+  }
+  if(act === 'point-line'){
+    pointClick(pointUnit, Number(el.getAttribute('data-i')));
+    return;
+  }
+  if(act === 'point-all'){
+    var pa = pointData(pointUnit);
+    if(!pa) return;
+    sfx('click');
+    TTS.speak(pa.lines.map(function(l){ return l.s; }).join(' '), false);
+    pointPraise = '正在朗读整段，做个安静的倾听小明星吧～';
+    render();
+    return;
+  }
+  if(act === 'point-reset'){
+    if(!pointData(pointUnit)) return;
+    if(!window.confirm('重新点亮会清空这一篇的点读记录（获得的星星数保留），确定吗？')) return;
+    if(state.dot[pointUnit]) state.dot[pointUnit].lit = [];
+    saveState();
+    pointLitNew = -1;
+    pointPraise = '新一轮点亮开始，出发！';
+    sfx('click');
+    render();
+    return;
+  }
+  if(act === 'point-back'){
+    pointLitNew = -1;
+    pointPraise = '';
+    TTS.stop();
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
     return;
   }
   if(act === 'open-dict'){
