@@ -1427,24 +1427,59 @@ function decodeExport(code){
 }
 
 /* ---------- 语音报词（听写用） ---------- */
+var TTS_VOICE_KEY = 'yw3x_voice_v1';   // 设备级：用户选的声音（不属于某个档案）
 var TTS = {
   ok: typeof window !== 'undefined' && typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
   voice:null,
+  voices:[],
   pickVoice:function(){
     try{
-      var vs = window.speechSynthesis.getVoices() || [];
-      var first = null;
-      for(var i=0;i<vs.length;i++){
-        var lang = (vs[i].lang || '').toLowerCase().replace('_', '-');
-        if(lang.indexOf('zh') === 0){ if(!first) first = vs[i]; if(lang.indexOf('zh-cn') === 0){ this.voice = vs[i]; return; } }
+      var all = window.speechSynthesis.getVoices() || [];
+      var zh = [];
+      for(var i=0;i<all.length;i++){
+        var lang = (all[i].lang || '').toLowerCase().replace('_', '-');
+        if(lang.indexOf('zh') === 0) zh.push(all[i]);
       }
-      this.voice = first;
+      this.voices = zh;
+      if(!zh.length){ this.voice = null; return; }
+      // 1) 用户之前手动选过的声音优先
+      var saved = null;
+      try{ saved = localStorage.getItem(TTS_VOICE_KEY); }catch(e){}
+      if(saved){
+        for(var j=0;j<zh.length;j++){ if(zh[j].name === saved){ this.voice = zh[j]; return; } }
+      }
+      // 2) 优先挑通常更好听的语音（按经验排序）
+      var PREFS = ['Xiaoxiao','小晓','晓晓','Xiaoyi','晓伊','Yunxi','云希','Yunyang','云扬','Yunshu','云舒','Yu-Shu','玉树','Google 普通话','婷婷','Tingting','Ting-Ting','Meijia','媚佳','Huihui','慧慧','Kangkang','康康','Yaoyao','瑶瑶','Li-mu'];
+      for(var p=0;p<PREFS.length;p++){
+        for(var k=0;k<zh.length;k++){
+          if((zh[k].name || '').toLowerCase().indexOf(PREFS[p].toLowerCase()) !== -1){ this.voice = zh[k]; return; }
+        }
+      }
+      // 3) 兜底：普通话优先，再任意中文
+      for(var m=0;m<zh.length;m++){ if((zh[m].lang || '').toLowerCase().replace('_','-').indexOf('zh-cn') === 0){ this.voice = zh[m]; return; } }
+      this.voice = zh[0];
     }catch(e){}
+  },
+  voiceName:function(){
+    if(!this.voice) return '默认';
+    var n = String(this.voice.name || '默认');
+    return n.length > 9 ? n.slice(0, 9) + '…' : n;
+  },
+  cycleVoice:function(){
+    if(!this.ok || !this.voices.length) return null;
+    var cur = -1;
+    for(var i=0;i<this.voices.length;i++){ if(this.voices[i] === this.voice) cur = i; }
+    var next = this.voices[(cur + 1) % this.voices.length];
+    this.voice = next;
+    try{ localStorage.setItem(TTS_VOICE_KEY, next.name || ''); }catch(e){}
+    return next.name || '';
   },
   speak:function(text, slow){
     if(!this.ok) return false;
     try{
+      if(this.paused){ try{ window.speechSynthesis.resume(); }catch(e){} }
       window.speechSynthesis.cancel();
+      this.paused = false;
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = 'zh-CN';
       if(this.voice) u.voice = this.voice;
@@ -1453,7 +1488,16 @@ var TTS = {
       return true;
     }catch(e){ return false; }
   },
-  stop:function(){ if(this.ok){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+  paused:false,
+  pause:function(){
+    if(!this.ok || this.paused) return false;
+    try{ window.speechSynthesis.pause(); this.paused = true; return true; }catch(e){ return false; }
+  },
+  resume:function(){
+    if(!this.ok || !this.paused) return false;
+    try{ window.speechSynthesis.resume(); this.paused = false; return true; }catch(e){ return false; }
+  },
+  stop:function(){ if(this.ok){ try{ window.speechSynthesis.cancel(); }catch(e){} } this.paused = false; }
 };
 if(TTS.ok){
   TTS.pickVoice();
@@ -2613,7 +2657,7 @@ function dictHTML(){
       var cur = s.list[s.idx];
       var wrongN = dictWrongList().length;
       body = '<div class="dict-stage">' +
-        '<div class="dict-progress-row"><span>' + esc(s.title) + ' · 第 ' + (s.idx + 1) + ' / ' + s.list.length + ' 词</span><button type="button" class="link-btn" data-act="dict-slow">语速：' + (s.slow ? '慢' : '常') + '</button></div>' +
+        '<div class="dict-progress-row"><span>' + esc(s.title) + ' · 第 ' + (s.idx + 1) + ' / ' + s.list.length + ' 词</span><span style="flex:1"></span><button type="button" class="link-btn" data-act="dict-voice" title="点一下换个声音，立刻试听">🗣️ 声音：' + esc(TTS.voiceName()) + ' ▸</button><button type="button" class="link-btn" data-act="dict-slow">语速：' + (s.slow ? '慢' : '常') + '</button></div>' +
         '<div class="dict-progress"><span style="width:' + Math.round((s.idx) / s.list.length * 100) + '%"></span></div>' +
         '<div class="dict-ico" aria-hidden="true">🔊</div>' +
         '<p class="dict-hint">' + (TTS.ok ? '点“报一词”听发音，把词语写在听写本上' : '这台浏览器暂时不能发音，请点“显示词语”，由爸爸妈妈报给你听') + '</p>' +
@@ -2693,6 +2737,8 @@ function dictHTML(){
 var pointUnit = null;
 var pointLitNew = -1;   // 刚点亮的句子索引（用于星星动画）
 var pointPraise = '';   // 当前的鼓励语
+var pointPaused = false;// 朗读是否已暂停
+var pointLastIdx = -1;  // 最后朗读的句子（换声音后试听用）
 
 function pointUnitIds(){
   return POINTS.map(function(p){ return p.u; }).filter(function(u){ return !!UNIT_MAP[u]; });
@@ -2737,6 +2783,8 @@ function pointClick(u, idx){
     pointPraise = '再听一遍也很棒！';
     sfx('click');
   }
+  pointPaused = false;
+  pointLastIdx = idx;
   if(TTS.ok) TTS.speak(p.lines[idx].s, false);
   render();
 }
@@ -2775,12 +2823,14 @@ function pointHTML(){
         '<span><h3>' + esc(p.title) + ' · ' + esc(p.scene) + '</h3><span class="point-scene-sub">' + esc(p.tip) + '</span></span>' +
       '</div>' +
       '<div class="point-progress-row"><span>已点亮 ' + done + ' / ' + total + ' 句</span><span class="point-progress" aria-hidden="true"><span style="width:' + Math.round(done / total * 100) + '%"></span></span></div>' +
-      (!TTS.ok ? '<p class="point-tts-note">这台浏览器暂时不能发音：点句子会点亮并显示“小发现”，请爸爸妈妈读给你听。</p>' : '') +
+      (!TTS.ok ? '<p class="point-tts-note">这台浏览器暂时不能发音：点句子会点亮并显示“小发现”，请爸爸妈妈读给你听。</p>' : (TTS.voices.length > 1 ? '<p class="point-tts-note">觉得声音不好听？点下面的“声音”按钮换个朗读声，立刻试听；也可以在设备设置里下载更自然的语音。</p>' : '')) +
       '<div class="point-lines">' + lines + '</div>' +
       (pointPraise ? '<div class="point-praise" aria-live="polite"><span>' + esc(pointPraise) + '</span></div>' : '<div class="point-praise" aria-live="polite"></div>') +
       (allDone ? '<div class="point-done-banner"><b>🏆 整篇点亮！你获得了「点读小星星」！</b><p>' + (times > 1 ? '已经点亮过 ' + times + ' 次啦，每次点读都会有新发现。' : '每一句都能点开再听，听多了语感就越来越好。') + '</p></div>' : '') +
       '<div class="point-actions">' +
+        (TTS.ok ? (pointPaused ? '<button type="button" class="btn primary" data-act="point-resume">▶️ 继续朗读</button>' : '<button type="button" class="btn ghost" data-act="point-pause">⏸️ 暂停朗读</button>') : '') +
         (TTS.ok ? '<button type="button" class="btn ghost" data-act="point-all">🔊 整段连读</button>' : '') +
+        (TTS.ok ? '<button type="button" class="link-btn" data-act="point-voice" title="点一下换个声音，立刻试听">🗣️ 声音：' + esc(TTS.voiceName()) + ' ▸</button>' : '') +
         (allDone ? '<button type="button" class="btn ghost" data-act="point-reset">🔄 重新点亮这篇</button>' : '') +
         '<button type="button" class="btn ghost" data-act="point-back">收起小剧场</button>' +
       '</div>' +
@@ -3190,6 +3240,7 @@ document.addEventListener('click', function(e){
     if(!pointUnit || !pointData(pointUnit)) pointUnit = pointUnitIds()[0];
     pointLitNew = -1;
     pointPraise = '';
+    pointPaused = false;
     view = 'point';
     session = null;
     lastResult = null;
@@ -3205,6 +3256,7 @@ document.addEventListener('click', function(e){
       pointUnit = pu;
       pointLitNew = -1;
       pointPraise = '';
+      pointPaused = false;
     }
     sfx('click');
     render();
@@ -3213,6 +3265,40 @@ document.addEventListener('click', function(e){
   }
   if(act === 'point-line'){
     pointClick(pointUnit, Number(el.getAttribute('data-i')));
+    return;
+  }
+  if(act === 'point-pause'){
+    if(!TTS.ok) return;
+    sfx('click');
+    if(TTS.pause()){
+      pointPaused = true;
+      pointPraise = '好，先停一停～想继续就点“继续朗读”，或者接着点下面的句子。';
+    } else {
+      pointPraise = '现在没有正在朗读的句子，点一句就开始读啦。';
+      pointPaused = false;
+    }
+    render();
+    return;
+  }
+  if(act === 'point-resume'){
+    if(!TTS.ok) return;
+    sfx('click');
+    TTS.resume();
+    pointPaused = false;
+    pointPraise = '继续朗读喽～竖起小耳朵认真听！';
+    render();
+    return;
+  }
+  if(act === 'point-voice'){
+    if(!TTS.ok) return;
+    sfx('click');
+    var pn = TTS.cycleVoice();
+    if(pn !== null){
+      pointPraise = '换声音啦：' + pn + '，听听这句～';
+      pointPaused = false;
+      if(pointLastIdx >= 0 && pointData(pointUnit)) TTS.speak(pointData(pointUnit).lines[pointLastIdx].s, false);
+    }
+    render();
     return;
   }
   if(act === 'point-all'){
@@ -3238,6 +3324,7 @@ document.addEventListener('click', function(e){
   if(act === 'point-back'){
     pointLitNew = -1;
     pointPraise = '';
+    pointPaused = false;
     TTS.stop();
     render();
     try{ window.scrollTo(0, 0); }catch(e){}
@@ -3276,6 +3363,14 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'dict-speak'){ dictSpeakCurrent(); return; }
+  if(act === 'dict-voice'){
+    if(!TTS.ok) return;
+    sfx('click');
+    var dn = TTS.cycleVoice();
+    if(dn !== null){ dictSpeakCurrent(); saveState(); }
+    render();
+    return;
+  }
   if(act === 'dict-reveal'){
     var ds = dictSession;
     if(!ds || ds.phase !== 'run') return;
