@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EFE0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>语文闯关岛 · 三年级下册</title>
+<style>
+:root{
+  --bg:#F6EFE0; --card:#FFFCF5; --ink:#26324B; --ink-2:#56617A; --ink-3:#8B93A6;
+  --line:rgba(38,50,75,.12); --line-strong:rgba(38,50,75,.26);
+  --red:#D24C34; --red-deep:#C7432C; --red-soft:#FBE3DC;
+  --gold:#F2B33D; --gold-deep:#C98A1E; --gold-soft:#FCEBCB;
+  --jade:#2F9D8B; --jade-deep:#237C6D; --jade-soft:#DDF2ED;
+  --shadow:0 4px 0 var(--line-strong);
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-kai:"Kaiti SC","STKaiti","KaiTi","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--font-sans);line-height:1.6;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(38,50,75,.075) 1.2px,transparent 1.3px);
+  background-size:22px 22px;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid rgba(61,111,180,.55);outline-offset:2px;border-radius:12px}
+#app{max-width:980px;margin:0 auto;padding:18px 18px 44px;min-height:100vh;display:flex;flex-direction:column}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--red);color:#FFF6E6;display:flex;align-items:center;justify-content:center;font-family:var(--font-kai);font-size:27px;font-weight:700;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);flex:none;line-height:1}
+.brand-name{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:.02em}
+.brand-sub{font-size:12px;color:var(--ink-2);font-weight:600;line-height:1.3}
+.top-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;background:var(--card);border:1.5px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.pill b{font-weight:800}
+.pill .ic{width:15px;height:15px;flex:none}
+.pill.flame .ic{fill:var(--red)}
+.pill.star-pill .ic{fill:var(--gold);stroke:var(--gold-deep);stroke-width:1}
+.pill.btn-pill{cursor:pointer}
+.pill.btn-pill:active{transform:translateY(1px);box-shadow:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:15px;line-height:1.35;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;text-decoration:none}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--red-deep);color:#FFF8EE}
+.btn.primary:hover:not(:disabled){background:#B23926}
+.btn.big{font-size:17px;padding:13px 24px}
+.btn.ghost{background:transparent;box-shadow:none;border-color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:rgba(38,50,75,.06)}
+.btn.ghost:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn:disabled{opacity:.42;box-shadow:none;border-color:var(--line-strong);cursor:not-allowed}
+.btn.sm{padding:8px 14px;font-size:13.5px;box-shadow:0 2px 0 var(--ink)}
+.link-btn{background:none;border:none;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink-2);padding:4px 6px;font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:18px;background:var(--card);border:2px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 rgba(38,50,75,.14);padding:22px 26px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-70px;top:-100px;width:230px;height:230px;border-radius:50%;background:var(--gold-soft);opacity:.75;z-index:0}
+.hero:after{content:"";position:absolute;right:70px;bottom:-90px;width:150px;height:150px;border-radius:50%;background:var(--jade-soft);opacity:.7;z-index:0}
+.hero-art,.hero-main{position:relative;z-index:1}
+.hero-art{display:flex;justify-content:center}
+.mascot{display:block;width:150px;height:auto;animation:bob 3.4s ease-in-out infinite}
+.m-eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+.speech{position:relative;display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:9px 14px;font-size:14px;font-weight:600;line-height:1.55;box-shadow:0 2px 0 var(--line);max-width:100%}
+.speech-name{display:inline-block;background:var(--ink);color:#FFF6E6;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.hero-title{margin:12px 0 6px;font-size:26px;font-weight:800;line-height:1.3;letter-spacing:.01em}
+.hero-sub{margin:0;font-size:14px;color:var(--ink-2);max-width:56ch;line-height:1.7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rank-row{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:560px}
+.rank-badge{flex:none;background:var(--ink);color:#FFF6E4;padding:5px 12px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.rank-bar-wrap{flex:1;min-width:0}
+.rank-bar{height:10px;background:#EEE6D5;border-radius:99px;overflow:hidden}
+.rank-bar span{display:block;height:100%;background:var(--gold);border-radius:99px;min-width:4px}
+.rank-note{font-size:12px;color:var(--ink-2);font-weight:600;margin-top:4px;line-height:1.45}
+
+/* ---------- map ---------- */
+.map{margin-top:28px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.02em}
+.section-head span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.unit-card{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--line-strong);padding:16px 18px 14px 20px;overflow:hidden;transition:transform .15s,box-shadow .15s;width:100%}
+.unit-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--accent)}
+.unit-card:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line-strong)}
+.unit-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-strong)}
+.unit-top{display:flex;align-items:flex-start;gap:13px}
+.medal{position:relative;flex:none;width:54px;height:54px;border-radius:17px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:.02em}
+.seal{position:absolute;right:-9px;bottom:-9px;width:26px;height:26px;border-radius:7px;background:var(--red);color:#FFF6E8;font-family:var(--font-kai);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);border:1.5px solid #FFFDF8;box-shadow:0 1px 2px rgba(0,0,0,.18);line-height:1}
+.unit-text{min-width:0;flex:1}
+.u-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:17px;font-weight:800;line-height:1.4;margin:0 0 3px}
+.rec{background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;border:1.2px solid var(--ink);line-height:1.5}
+.u-lessons{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.55;font-weight:500}
+.unit-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.stars{display:inline-flex;gap:3px}
+.star{width:22px;height:22px;fill:#E6DFCF;stroke:#C9C0AC;stroke-width:1.1;flex:none}
+.star.on{fill:var(--gold);stroke:var(--gold-deep)}
+.unit-status{font-size:12px;color:var(--ink-2);font-weight:600;text-align:right;line-height:1.4}
+.unit-card.bonus{background:#2B3854;border-color:#1D273C;box-shadow:0 4px 0 #1D273C}
+.unit-card.bonus .u-title{color:#FFF6E6}
+.unit-card.bonus .u-lessons,.unit-card.bonus .unit-status{color:#D5CFBF}
+.unit-card.bonus .medal{background:rgba(255,255,255,.1);color:var(--gold)}
+.unit-card.bonus .star{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.28)}
+.unit-card.bonus .star.on{fill:var(--gold);stroke:#FFE1A6}
+.unit-card.bonus .seal{background:var(--gold);color:var(--ink);border-color:#2B3854}
+.foot{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--ink-2);text-align:center}
+.foot-note{opacity:.9}
+
+/* ---------- quiz ---------- */
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.quiz-title{flex:1;min-width:0;text-align:center;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back-btn,.sound-btn{flex:none;background:var(--card);border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:13.5px;padding:7px 14px;box-shadow:0 2px 0 var(--line-strong);white-space:nowrap;line-height:1.4}
+.sound-btn{font-weight:600;font-size:12.5px;padding:7px 11px;border-color:var(--line-strong);box-shadow:none}
+.back-btn:active,.sound-btn:active{transform:translateY(1px);box-shadow:none}
+.quiz-progress{margin-bottom:14px}
+.qbar{height:12px;background:#EEE5D3;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}
+.qbar span{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(135deg,var(--gold) 0 8px,#F7CE7C 8px 16px);transition:width .3s ease;min-width:6px}
+.quiz-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12.5px;color:var(--ink-2);font-weight:600;flex-wrap:wrap}
+.quiz-meta b{color:var(--ink);font-weight:800}
+.q-card{background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 rgba(38,50,75,.14);padding:22px 24px 24px}
+.q-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.q-type{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--gold-soft);color:#7A5310;border:1px solid #E6CD97;line-height:1.4}
+.q-card[data-type="order"] .q-type{background:var(--jade-soft);color:#1C655B;border-color:#A9D8D0}
+.q-card[data-type="judge"] .q-type{background:#E1ECF9;color:#2C5387;border-color:#B8D1EC}
+.q-no{font-size:12px;color:var(--ink-3);font-weight:700;letter-spacing:.08em}
+.q-text{margin:0 0 18px;font-size:20px;line-height:1.55;font-weight:700;letter-spacing:.01em}
+.q-text.poem{font-family:var(--font-kai);font-size:23px;line-height:1.7;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 15px;border-radius:16px;border:2px solid var(--line-strong);background:#fff;font-size:16px;font-weight:600;line-height:1.5;box-shadow:0 2px 0 var(--line);transition:border-color .15s,background .15s,transform .1s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink);background:#FFFAEE}
+.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.opt:disabled{opacity:1}
+.opt-key{flex:none;width:30px;height:30px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--ink-2)}
+.opt-txt{flex:1;min-width:0}
+.opt.is-correct{border-color:var(--jade-deep);background:var(--jade-soft)}
+.opt.is-correct .opt-key{background:var(--jade-deep);border-color:var(--jade-deep);color:#fff}
+.opt.is-wrong{border-color:var(--red-deep);background:var(--red-soft)}
+.opt.is-wrong .opt-key{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.opt.dim{opacity:.45}
+
+/* order */
+.order-area{font-family:var(--font-kai)}
+.order-area.sans{font-family:var(--font-sans)}
+.order-label{font-family:var(--font-sans);font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin:0 0 6px}
+.order-slots{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.slot{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line-strong);background:var(--bg);text-align:left;font-size:17px;font-weight:600;color:var(--ink-3);line-height:1.5;font-family:inherit}
+.slot .slot-no{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:12px;font-weight:800;color:var(--ink-2)}
+.slot.filled{border-style:solid;background:#fff;border-color:var(--ink);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.slot.ok{border-color:var(--jade-deep);background:var(--jade-soft);color:var(--ink)}
+.slot.ok .slot-no{background:var(--jade-deep);border-color:var(--jade-deep);color:#fff}
+.slot.bad{border-color:var(--red-deep);background:var(--red-soft)}
+.slot.bad .slot-no{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.slot-txt{flex:1;min-width:0}
+.order-pool{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.pool-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 13px;border-radius:14px;border:2px solid var(--line-strong);background:#fff;font-size:17px;font-weight:600;line-height:1.5;box-shadow:0 2px 0 var(--line);font-family:inherit;color:var(--ink);transition:border-color .15s,transform .1s}
+.pool-item:hover:not(:disabled){border-color:var(--ink);background:#FFFAEE}
+.pool-item:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.pool-item:before{content:"";flex:none;width:17px;height:17px;border-radius:5px;border:2px solid var(--line-strong);background:var(--bg)}
+.pool-empty{font-family:var(--font-sans);font-size:13px;color:var(--ink-2);padding:10px 12px;background:var(--bg);border-radius:12px;margin:0 0 14px}
+.order-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+
+/* feedback */
+.fb{margin-top:18px;border-radius:18px;padding:14px 16px 16px;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(38,50,75,.12);animation:pop .24s ease-out;scroll-margin-bottom:24px}
+.fb.ok{background:var(--jade-soft)}
+.fb.bad{background:var(--red-soft)}
+.fb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
+.fb-badge{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;line-height:1}
+.fb.ok .fb-badge{background:var(--jade-deep)}
+.fb.bad .fb-badge{background:var(--red-deep)}
+.fb-pts{margin-left:auto;font-weight:800;font-size:14.5px;color:var(--jade-deep);white-space:nowrap}
+.fb.bad .fb-pts{color:var(--red-deep)}
+.fb-bonus{font-size:11.5px;font-weight:700;background:var(--gold);color:var(--ink);padding:1px 7px;border-radius:99px;border:1px solid var(--gold-deep)}
+.fb-answer{margin-top:8px;font-size:14.5px;line-height:1.6}
+.fb-answer b{font-weight:800}
+.fb-exp{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--ink)}
+.fb-exp span{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(38,50,75,.09);margin-right:6px;vertical-align:1px}
+.fb-next{margin-top:12px;width:100%}
+
+/* ---------- result ---------- */
+.result-card{position:relative;overflow:hidden;margin-top:8px;background:var(--card);border:2px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 rgba(38,50,75,.14);padding:24px 24px 28px;text-align:center}
+.result-card .mascot{width:122px;margin:0 auto}
+.result-title{font-size:26px;font-weight:800;line-height:1.35;margin:6px 0 2px}
+.result-sub{font-size:14px;color:var(--ink-2);font-weight:600;margin:0}
+.big-stars{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
+.big-stars .star{width:52px;height:52px}
+.star.lit{fill:var(--gold);stroke:var(--gold-deep);animation:starPop .5s cubic-bezier(.2,1.4,.4,1) both}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto 0;max-width:520px}
+.stat{background:var(--bg);border-radius:16px;padding:11px 8px}
+.stat .num{font-size:24px;font-weight:800;line-height:1.25}
+.stat .lab{font-size:12px;color:var(--ink-2);font-weight:600;margin-top:2px}
+.newbest{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;background:var(--gold);color:var(--ink);border:1.2px solid var(--ink);border-radius:99px;padding:2px 10px}
+.result-badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.result-badges .newbest,.result-badges .seal-stamp{margin-top:0}
+.seal-stamp{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 14px 7px 8px;border-radius:14px;background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:14px;border:1.5px dashed var(--red-deep)}
+.seal-big{width:42px;height:42px;border-radius:10px;background:var(--red-deep);color:#FFF3E3;font-family:var(--font-kai);font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);line-height:1;animation:stampIn .45s cubic-bezier(.2,1.5,.4,1) both;animation-delay:.5s}
+.result-note{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin:13px auto 0;max-width:520px}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 2s ease-in forwards}
+
+/* ---------- review ---------- */
+.empty-card{margin-top:10px;background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 rgba(38,50,75,.14);padding:26px 20px 28px;text-align:center}
+.empty-card .mascot{width:120px;margin:0 auto}
+.empty-card h2{margin:8px 0 4px;font-size:21px;font-weight:800}
+.empty-card p{margin:0 auto 14px;font-size:14px;color:var(--ink-2);max-width:44ch}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 rgba(38,50,75,.12);padding:16px 18px}
+.review-head h2{margin:0 0 4px;font-size:18px;font-weight:800}
+.review-head p{margin:0;font-size:13px;color:var(--ink-2);max-width:52ch;line-height:1.65}
+.wrong-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.wrong-item{background:var(--card);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.wrong-item summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:700;line-height:1.55}
+.wrong-item summary::-webkit-details-marker{display:none}
+.wrong-meta{display:block;font-size:11.5px;color:var(--ink-2);font-weight:600;margin-bottom:2px}
+.wrong-q{flex:1;min-width:0}
+.chev{flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2);transition:transform .2s;margin-top:1px}
+.wrong-item[open] .chev{transform:rotate(90deg)}
+.wrong-body{padding:0 14px 14px 14px;font-size:14px;line-height:1.7}
+.wrong-body .ans{font-weight:800}
+.wrong-body .exp{color:var(--ink-2);margin-top:4px}
+
+/* ---------- modal ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(22,30,46,.52);display:flex;align-items:flex-end;justify-content:center;z-index:80;animation:fade .2s ease-out}
+.modal{width:100%;max-width:680px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:2px solid var(--ink);border-radius:24px 24px 0 0;padding:18px 20px 26px}
+@media(min-width:660px){.modal-mask{align-items:center;padding:20px}.modal{border-radius:24px}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.modal-head h2{margin:0;font-size:19px;font-weight:800}
+.close-btn{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:var(--bg);border-radius:14px;padding:10px 8px;text-align:center}
+.m-num{font-size:21px;font-weight:800;line-height:1.3}
+.m-lab{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.p-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.p-table th,.p-table td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.p-table th{font-size:11.5px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+.p-table td:first-child{font-weight:700}
+.p-table td:nth-child(2),.p-table td:nth-child(3),.p-table td:nth-child(4){white-space:nowrap}
+.modal h3{font-size:14px;font-weight:800;margin:16px 0 6px}
+.tips{margin:0;padding-left:1.25em;font-size:13px;line-height:1.75;color:var(--ink)}
+.tips li{margin-bottom:2px}
+.edition{font-size:12.5px;line-height:1.7;color:var(--ink-2);background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.reset-btn{border:2px solid var(--red-deep);color:var(--red-deep);background:transparent;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700}
+
+/* ---------- knowledge & explain ---------- */
+.unit-item{display:flex;flex-direction:column;gap:8px}
+.unit-kp-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-size:12.5px;font-weight:700;line-height:1.45;box-shadow:0 2px 0 var(--line-strong);color:var(--ink)}
+.unit-kp-btn:active{transform:translateY(2px);box-shadow:none}
+.unit-kp-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.fb-mine{margin-top:6px;font-size:14px;line-height:1.6}
+.fb-mine span{display:inline-block;padding:1px 8px;border-radius:8px;background:rgba(210,76,52,.14);border:1px solid rgba(210,76,52,.3);font-weight:700}
+.fb-trap{margin-top:10px;background:rgba(255,255,255,.62);border:1.5px dashed var(--red-deep);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.7}
+.fb-trap span{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--red-deep);color:#fff;margin-right:6px;vertical-align:1px}
+.kp-chip{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:8px 11px 8px 8px;border-radius:12px;border:1.5px solid var(--ink);background:#FFF7E4;box-shadow:0 2px 0 var(--line);font-size:13px;font-weight:700;line-height:1.45;text-align:left;color:var(--ink)}
+.kp-chip:hover{background:#FFF1D2}
+.kp-chip:active{transform:translateY(1px);box-shadow:none}
+.kp-chip-tag{flex:none;background:var(--ink);color:#FFF6E6;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;line-height:1.5}
+.kp-chip-t{flex:1;min-width:0}
+.kp-chip-arr{flex:none;font-weight:800;color:var(--ink-2);font-size:15px;line-height:1}
+.kp-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--gold-soft);color:#7A5310;border:1px solid #E6CD97;line-height:1.5;white-space:nowrap}
+.kp-tag[data-tag="字词"]{background:#E1ECF9;color:#2C5387;border-color:#B8D1EC}
+.kp-tag[data-tag="课文"]{background:var(--jade-soft);color:#1C655B;border-color:#A9D8D0}
+.kp-tag[data-tag="方法"]{background:#E9E4F8;color:#5F4CA8;border-color:#CFC5EE}
+.kp-tag[data-tag="文化"],.kp-tag[data-tag="成语"],.kp-tag[data-tag="名言"],.kp-tag[data-tag="标点"]{background:var(--red-soft);color:var(--red-deep);border-color:#EDB9AA}
+.wb-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:4px}
+.wb-label{flex:none;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--jade-soft);color:var(--jade-deep);line-height:1.6}
+.wb-label.pick{background:var(--red-soft);color:var(--red-deep)}
+.wb-row .ans{font-weight:800}
+.wb-row .pick-txt{font-weight:700;color:var(--red-deep)}
+.wb-block{margin-top:9px;background:var(--bg);border-radius:12px;padding:9px 11px}
+.wb-block.trap{background:var(--red-soft)}
+.wb-h{font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:3px;letter-spacing:.03em}
+.wb-block p{margin:0;font-size:13.5px;line-height:1.7}
+.wrong-body .kp-chip{width:auto;max-width:100%}
+.kp-card{background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--line-strong);margin-top:10px}
+.kp-card summary{list-style:none;cursor:pointer;display:flex;gap:11px;align-items:flex-start;padding:13px 14px}
+.kp-card summary::-webkit-details-marker{display:none}
+.kp-card .kp-tag{flex:none;margin-top:2px}
+.kp-sum{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kp-name{font-size:15.5px;font-weight:800;line-height:1.45}
+.kp-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55;font-weight:500}
+.kp-card[open] .chev{transform:rotate(90deg)}
+.kp-body{padding:12px 14px 14px;border-top:1px dashed var(--line-strong)}
+.kp-points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.kp-points li{position:relative;padding-left:16px;font-size:14px;line-height:1.75}
+.kp-points li:before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.kp-points b{font-weight:800;color:#7A5310}
+.kp-tip{margin-top:12px;background:var(--gold-soft);border:1.5px dashed var(--gold-deep);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.65}
+.kp-tip b{display:inline-block;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 7px;font-size:11.5px;margin-right:6px;vertical-align:1px}
+.kp-link-note{margin-top:10px;font-size:12px;color:var(--ink-2);font-weight:600}
+.learn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.learn-tab{flex:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card);font-size:13px;font-weight:700;color:var(--ink-2);box-shadow:0 2px 0 var(--line);white-space:nowrap;line-height:1.45}
+.learn-tab.on{background:var(--ink);color:#FFF6E6;border-color:var(--ink);box-shadow:0 2px 0 #121a2b}
+.learn-banner{display:flex;align-items:center;gap:11px;background:var(--card);border:2px solid var(--ink);border-left:8px solid var(--accent);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 var(--line-strong)}
+.learn-badge{flex:none;background:var(--soft);color:var(--accent);font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:9px;white-space:nowrap}
+.learn-banner-main{display:flex;flex-direction:column;min-width:0}
+.learn-banner-main b{font-size:16px;font-weight:800;line-height:1.4}
+.learn-banner-main small{font-size:12px;color:var(--ink-2);font-weight:600;line-height:1.5}
+.learn-tip{font-size:13px;color:var(--ink-2);line-height:1.65;margin:10px 2px 0;font-weight:500}
+.learn-cta{display:flex;justify-content:center;margin-top:18px}
+.kp-from{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.kp-from-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.kp-modal-title{font-size:19px;font-weight:800;line-height:1.45;margin:6px 0 4px}
+.kp-modal-lead{font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:0 0 12px}
+.kp-modal-foot-note{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.result-wrong{margin-top:20px}
+.rw-title{font-size:17px;font-weight:800;margin:0 0 3px}
+.rw-sub{font-size:12.5px;color:var(--ink-2);font-weight:600;margin:0;line-height:1.6}
+@media(max-width:600px){
+  .kp-chip{font-size:12.5px}
+  .kp-name{font-size:14.5px}
+  .learn-tab{font-size:12px;padding:6px 10px}
+  .learn-banner{padding:10px 12px}
+  .modal{padding:16px 15px 22px}
+}
+
+/* ---------- animations ---------- */
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.1)}}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes starPop{0%{transform:scale(0) rotate(-25deg);opacity:0}70%{transform:scale(1.25) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:.9}}
+
+/* ---------- responsive ---------- */
+@media(max-width:760px){
+  #app{padding:14px 14px 36px}
+  .hero{grid-template-columns:1fr;padding:18px 16px 20px;gap:6px}
+  .hero-art{justify-content:flex-start;margin:-6px 0 -10px}
+  .mascot{width:112px}
+  .hero-title{font-size:22px}
+  .q-card{padding:18px 15px 20px;border-radius:20px}
+  .q-text{font-size:18.5px}
+  .q-text.poem{font-size:21px}
+  .result-card{padding:20px 15px 24px}
+  .result-title{font-size:22px}
+  .big-stars .star{width:44px;height:44px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .unit-grid{grid-template-columns:1fr}
+  .brand-name{font-size:18px}
+  .top-stats{gap:6px}
+  .pill{padding:5px 9px;font-size:12px}
+  .quiz-title{font-size:14px}
+  .back-btn{padding:6px 11px;font-size:12.5px}
+  .sound-btn{padding:6px 8px;font-size:11.5px}
+  .slot,.pool-item{font-size:16px}
+  .stat .num{font-size:21px}
+  .review-head{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 17l-5.57 2.9 1.12-6.2L3 9.35l6.25-.85L12 2.8z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.9 2.1c.4 3-.7 4.6-2.1 6-1.5 1.5-3.3 3.2-3.3 6.3A4.9 4.9 0 0 0 12.4 19.4a4.9 4.9 0 0 0 4.9-4.9c0-2-.9-3.3-1.9-4.6-.2 1.1-.8 1.9-1.7 2.4.4-3.5-.2-7.3-.8-10.2z"/></symbol>
+  </defs>
+</svg>
+<div id="app"></div>
+<div id="modal-root"></div>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   数据：统编版（2026 春季启用的新教材）三年级下册
+   8 个单元 27 篇课文 + 积累宝库
+   ============================================================ */
+var UNITS = [
+  {id:'u1', no:1, name:'可爱的生灵', lessons:'古诗三首 · 燕子 · 荷花 · 昆虫备忘录', stamp:'春', accent:'#C8482F', soft:'#FBE3DC'},
+  {id:'u2', no:2, name:'寓言故事', lessons:'守株待兔 · 会摇尾巴的狼 · 鹿角和鹿腿 · 池子与河流', stamp:'寓', accent:'#A56A12', soft:'#F8E9CC'},
+  {id:'u3', no:3, name:'观察与发现', lessons:'海底世界 · 石蜂 · 小虾', stamp:'察', accent:'#237C6D', soft:'#DDF2ED'},
+  {id:'u4', no:4, name:'中华优秀传统文化', lessons:'古诗三首 · 纸的发明 · 赵州桥 · 一幅名扬中外的画', stamp:'文', accent:'#96432C', soft:'#F4E1D7'},
+  {id:'u5', no:5, name:'大胆想象', lessons:'胡萝卜先生的长胡子 · 我变成了一棵树', stamp:'想', accent:'#5F4CA8', soft:'#E9E4F8'},
+  {id:'u6', no:6, name:'多彩的童年', lessons:'童年的水墨画 · 肥皂泡 · 灰雀 · 我不能失信', stamp:'童', accent:'#3363A3', soft:'#E1ECF9'},
+  {id:'u7', no:7, name:'奇妙的世界', lessons:'火烧云 · 暴风雨来临之前 · 我们奇妙的世界', stamp:'云', accent:'#216B8A', soft:'#DDEEF6'},
+  {id:'u8', no:8, name:'有趣的故事', lessons:'慢性子裁缝和急性子顾客 · 漏 · 枣核', stamp:'奇', accent:'#A03F6D', soft:'#F7E2EC'},
+  {id:'bonus', no:0, name:'积累宝库', lessons:'日积月累大挑战：古诗 · 名言 · 成语 · 文化常识', stamp:'墨', accent:'#F2B33D', soft:'#E6E9F0'}
+];
+
+var QUESTIONS = [
+  /* ---------------- 第 1 关 可爱的生灵 ---------------- */
+  {id:'u1q1', unit:'u1', type:'choice', q:'《绝句》中“泥融飞燕子，沙暖睡鸳鸯”的作者是谁？', opts:['杜甫','苏轼','曾几','白居易'], ans:0, exp:'《绝句》是唐代诗人杜甫写的，描写了春天生机勃勃的景象。'},
+  {id:'u1q2', unit:'u1', type:'order', poem:true, q:'把《绝句》的四句诗按顺序排好吧！', lines:['迟日江山丽','春风花草香','泥融飞燕子','沙暖睡鸳鸯'], exp:'先写春日江山和花草，再写燕子衔泥、鸳鸯安睡，一句一景。'},
+  {id:'u1q3', unit:'u1', type:'choice', q:'“竹外桃花三两枝，春江水暖鸭先知”出自哪首诗？', opts:['《惠崇春江晚景》','《三衢道中》','《忆江南》'], ans:0, exp:'这是宋代苏轼为惠崇的画《春江晚景》写的题画诗，“鸭先知”写出了春江变暖。'},
+  {id:'u1q4', unit:'u1', type:'choice', q:'《三衢道中》“小溪泛尽却山行”中的“却”是什么意思？', opts:['再，又','但是','退却'], ans:0, exp:'“却”在这里是“再、又”的意思：坐船到了小溪尽头，又改走山路。'},
+  {id:'u1q5', unit:'u1', type:'judge', q:'《燕子》一课中，作者把燕子的尾巴比作剪刀。', ans:true, exp:'“加上剪刀似的尾巴”，这个比喻写出了燕子尾巴的形状。'},
+  {id:'u1q6', unit:'u1', type:'choice', q:'《荷花》中，荷叶挨挨挤挤的，像一个个（ ）。', opts:['碧绿的大圆盘','弯弯的小船','雪白的衣裳'], ans:0, exp:'“荷叶挨挨挤挤的，像一个个碧绿的大圆盘”，写出了荷叶又多又绿。'},
+  {id:'u1q7', unit:'u1', type:'choice', q:'《荷花》里，“我”忽然觉得自己仿佛就是一朵荷花，是因为什么？', opts:['看荷花看得入迷，展开了想象','“我”真的变成了荷花','“我”在做梦'], ans:0, exp:'作者看得入迷，把自己想象成了荷花，写出了对荷花的喜爱。'},
+  {id:'u1q8', unit:'u1', type:'choice', q:'《昆虫备忘录》中，北京人把哪种昆虫叫作“花大姐”？', opts:['瓢虫','蜻蜓','独角仙','蚂蚱'], ans:0, exp:'“花大姐”就是瓢虫。它有朱红的硬翅，上面有小圆点，叫“星”。'},
+  {id:'u1q9', unit:'u1', type:'judge', q:'有复眼的昆虫，视觉都很灵敏。', ans:true, exp:'课文说“凡是有复眼的昆虫，视觉都很灵敏”，蜻蜓和苍蝇都有复眼。'},
+  {id:'u1q10', unit:'u1', type:'choice', poem:true, q:'“日出江花红胜火，春来江水绿如蓝”出自白居易的哪首词？', opts:['《忆江南》','《渔歌子》','《如梦令》'], ans:0, exp:'出自《忆江南》。这两句用“红胜火”和“绿如蓝”写出了江南春天的明艳。'},
+
+  /* ---------------- 第 2 关 寓言故事 ---------------- */
+  {id:'u2q1', unit:'u2', type:'choice', q:'《守株待兔》中“因释其耒而守株”的“释”是什么意思？', opts:['放下','解释','释放'], ans:0, exp:'“释”是放下的意思。农夫放下农具，整天守着树桩等兔子。'},
+  {id:'u2q2', unit:'u2', type:'choice', q:'《守株待兔》告诉我们什么道理？', opts:['不能心存侥幸，不劳而获不会有好结果','只要一直等，就一定能等到兔子','兔子跑得比人快'], ans:0, exp:'偶然捡到一只兔子只是运气，把运气当成本事、不再劳动，最后只会被人笑话。'},
+  {id:'u2q3', unit:'u2', type:'judge', q:'《守株待兔》中的农夫最后又等到了撞死在树桩上的兔子。', ans:false, exp:'“兔不可复得，而身为宋国笑。”农夫再也没有等到兔子，反而被宋国人笑话。'},
+  {id:'u2q4', unit:'u2', type:'choice', q:'《会摇尾巴的狼》中，狼掉进陷阱后，用什么办法骗老山羊救它？', opts:['装成又忠诚又驯良的狗，还使劲摇尾巴','给老山羊送了很多礼物','说自己是会种地的农夫'], ans:0, exp:'狼一会儿说自己是狗，一会儿说自己是狼狗，还使劲摇尾巴，想用花言巧语骗老山羊。'},
+  {id:'u2q5', unit:'u2', type:'choice', q:'老山羊最后是怎样识破狼的？', opts:['看到狼的硬尾巴，而狗的尾巴是软的','狼自己承认了','猎人告诉了老山羊'], ans:0, exp:'狼使劲摇尾巴时，老山羊看到了它的硬尾巴，心里完全明白了：再会摇尾巴，它也还是凶恶的狼。'},
+  {id:'u2q6', unit:'u2', type:'choice', q:'《会摇尾巴的狼》告诉我们什么？', opts:['坏人的本性不会改变，不能被花言巧语迷惑','遇到危险要大声呼救','狼其实是一种很善良的动物'], ans:0, exp:'狼再会伪装，本性还是凶恶的。要善于观察、看清本质，对坏人保持警惕。'},
+  {id:'u2q7', unit:'u2', type:'choice', q:'《鹿角和鹿腿》中，鹿一开始觉得什么最好看、什么最难看？', opts:['鹿角最好看，鹿腿最难看','鹿腿最好看，鹿角最难看','鹿角和鹿腿都好看'], ans:0, exp:'鹿欣赏自己美丽的鹿角，却抱怨鹿腿太细、太难看。'},
+  {id:'u2q8', unit:'u2', type:'choice', q:'狮子扑来时，帮助鹿狮口逃生的是什么？', opts:['难看的四条腿','美丽的鹿角','它的好朋友'], ans:0, exp:'鹿用有力的腿甩开了狮子，而美丽的鹿角却被树枝挂住，差点让它送了命。'},
+  {id:'u2q9', unit:'u2', type:'judge', q:'《池子与河流》中，河流最后像池子一样干涸了。', ans:false, exp:'结果是池子干涸、长满青苔，而河流遵循规律、永不停息，至今长流不断。'},
+  {id:'u2q10', unit:'u2', type:'choice', q:'“邯郸学步”这个成语比喻什么？', opts:['盲目模仿别人，连自己原来的本领也丢了','走路走得特别快','向别人学习一定会失败'], ans:0, exp:'燕国人到邯郸学走路，没学会新走法，反而忘了自己原来怎么走，只好爬着回去。'},
+
+  /* ---------------- 第 3 关 观察与发现 ---------------- */
+  {id:'u3q1', unit:'u3', type:'choice', q:'《海底世界》一开头说：“海底真是个（ ）的世界。”', opts:['景色奇异、物产丰富','宁静、漆黑','热闹、拥挤'], ans:0, exp:'这是全文的中心句，后面从景色和物产两个方面来写海底世界。'},
+  {id:'u3q2', unit:'u3', type:'choice', q:'《小虾》一课主要写了什么？', opts:['“我”养在缸里的小虾的有趣样子和习性','小虾怎么做好吃','渔民怎样捕虾'], ans:0, exp:'作者细心观察缸里的小虾，写出了它们自在地生活、脾气不好、搏斗激烈的样子。'},
+  {id:'u3q3', unit:'u3', type:'choice', q:'《海底世界》中，海参靠什么活动？', opts:['靠肌肉伸缩爬行','靠鳍划水','靠喷水前进'], ans:0, exp:'海参靠肌肉伸缩爬行，每小时只能前进四米；梭子鱼的速度就快多了。'},
+  {id:'u3q4', unit:'u3', type:'judge', q:'乌贼和章鱼能突然向前方喷水，利用水的反推力迅速后退。', ans:true, exp:'课文就是这样写的：它们向前喷水，借助反推力迅速后退，这是很特别的运动方式。'},
+  {id:'u3q5', unit:'u3', type:'choice', q:'《石蜂》的作者法布尔是哪个国家的昆虫学家？', opts:['法国','英国','美国'], ans:0, exp:'法布尔是法国昆虫学家、文学家，他的名著是《昆虫记》。'},
+  {id:'u3q6', unit:'u3', type:'choice', q:'法布尔做实验，是为了验证什么？', opts:['石蜂不是靠记忆力辨认方向','石蜂爱不爱吃花粉','石蜂会不会筑巢'], ans:0, exp:'课文开头就交代了实验目的：验证石蜂不是靠记忆力辨认方向。'},
+  {id:'u3q7', unit:'u3', type:'order', q:'按课文的顺序，排一排法布尔的实验步骤。', lines:['把石蜂放进不同的纸袋里','带着石蜂走到四公里外','在石蜂身上做白色记号','打开纸袋放走石蜂'], exp:'先捉石蜂装纸袋，叫小女儿在蜂窝旁等着；再走到四公里外的陌生地方；做白色记号后放飞，最后记录飞回来的数量和时间。'},
+  {id:'u3q8', unit:'u3', type:'choice', q:'放飞时是将近两点钟，小女儿说两只石蜂（ ）就回到了蜂窝。', opts:['两点四十分','三点整','四点钟'], ans:0, exp:'将近两点放飞，两点四十分飞回，大约用了三刻钟（45分钟），还带回了花粉。'},
+  {id:'u3q9', unit:'u3', type:'choice', q:'第二天检查蜂窝，法布尔发现多少只石蜂身上有白色记号？', opts:['十五只','二十只','两只'], ans:0, exp:'二十只左右的石蜂中，至少有十五只没有迷失方向，准确无误地回了家。'},
+  {id:'u3q10', unit:'u3', type:'choice', q:'“石蜂飞得很低，几乎要触到地面，大概这样可以减少阻力。”句中的“大概”能去掉吗？', opts:['不能，“大概”表示猜测，去掉就变成肯定的说法了','能，去掉后句子更简短','能，意思完全一样'], ans:0, exp:'“大概”表示这是作者的推测。去掉后意思变了，这个词体现了法布尔用词的准确和严谨。'},
+
+  /* ---------------- 第 4 关 中华优秀传统文化 ---------------- */
+  {id:'u4q1', unit:'u4', type:'choice', poem:true, q:'“爆竹声中一岁除，春风送暖入屠苏”写的是哪个节日？', opts:['春节（元日）','清明节','重阳节'], ans:0, exp:'《元日》是宋代王安石写的，“元日”指农历正月初一，就是春节。'},
+  {id:'u4q2', unit:'u4', type:'order', poem:true, q:'把《清明》的四句诗按顺序排好吧！', lines:['清明时节雨纷纷','路上行人欲断魂','借问酒家何处有','牧童遥指杏花村'], exp:'先写清明细雨和行人心情，再写问路，最后牧童指向杏花村。'},
+  {id:'u4q3', unit:'u4', type:'choice', poem:true, q:'《九月九日忆山东兄弟》中，“每逢佳节倍思亲”的“佳节”指哪个节日？', opts:['重阳节','端午节','中秋节'], ans:0, exp:'重阳节有登高、插茱萸的习俗。诗人独自在外，格外思念家乡的兄弟。'},
+  {id:'u4q4', unit:'u4', type:'choice', poem:true, q:'“独在异乡为异客，每逢佳节倍思亲”的作者是谁？', opts:['王维','杜牧','王安石'], ans:0, exp:'这是唐代诗人王维写的，当时他只有十七岁，独自在长安。'},
+  {id:'u4q5', unit:'u4', type:'choice', q:'东汉时，是谁改进了造纸术？', opts:['蔡伦','张衡','毕昇'], ans:0, exp:'东汉的蔡伦吸收了人们长期积累的经验，改进了造纸术，使纸更容易找到原料、更好用。'},
+  {id:'u4q6', unit:'u4', type:'choice', q:'赵州桥是哪个朝代、谁设计建造的？', opts:['隋朝 李春','唐朝 李冰','宋朝 鲁班'], ans:0, exp:'赵州桥是隋朝石匠李春设计并参加建造的，距今已有一千四百多年。'},
+  {id:'u4q7', unit:'u4', type:'judge', q:'赵州桥“不但坚固，而且美观”。', ans:true, exp:'这是课文中的过渡句：前面写桥的坚固，后面写桥栏板上精美的雕刻。'},
+  {id:'u4q8', unit:'u4', type:'choice', q:'《一幅名扬中外的画》介绍的是哪幅画？', opts:['《清明上河图》','《洛神赋图》','《千里江山图》'], ans:0, exp:'《清明上河图》是北宋画家张择端的作品，画的是当时都城汴京热闹的街市。'},
+  {id:'u4q9', unit:'u4', type:'choice', q:'“文房四宝”指的是哪四样东西？', opts:['笔、墨、纸、砚','琴、棋、书、画','梅、兰、竹、菊'], ans:0, exp:'文房四宝是笔墨纸砚；琴棋书画是“雅人四好”，梅兰竹菊常被称为“花中君子”。'},
+  {id:'u4q10', unit:'u4', type:'choice', q:'“中医四诊”指的是什么？', opts:['望、闻、问、切','望、触、叩、听','视、触、叩、听'], ans:0, exp:'中医看病讲究“望闻问切”：看气色、听声音、问症状、按脉搏。'},
+
+  /* ---------------- 第 5 关 大胆想象 ---------------- */
+  {id:'u5q1', unit:'u5', type:'choice', q:'《胡萝卜先生的长胡子》中，胡萝卜先生为什么漏刮了一根胡子？', opts:['他近视，没发现下巴右边的那根胡子','他故意留着的','他的刮胡刀坏了'], ans:0, exp:'他近视，又匆匆忙忙刮胡子，所以没发现漏刮了下巴右边的一根胡子。'},
+  {id:'u5q2', unit:'u5', type:'choice', q:'那根漏刮的胡子为什么越长越长？', opts:['它沾到了甜甜的果酱，果酱成了它的营养品','它喝了好多雨水','被风吹着吹着就变长了'], ans:0, exp:'胡萝卜先生吃果酱面包时，胡子沾到了果酱，于是走一步、长一点儿，越走越长。'},
+  {id:'u5q3', unit:'u5', type:'choice', q:'小男孩剪下一段长胡子，用来做什么？', opts:['放风筝的线','跳绳','捆书'], ans:0, exp:'男孩的风筝线太短，只能飞过屋顶。他扯了扯胡子，确定够结实，就剪了一段当风筝线。'},
+  {id:'u5q4', unit:'u5', type:'choice', q:'鸟太太剪下一段长胡子，用来做什么？', opts:['晾小鸟的尿布','织鸟窝','钓鱼'], ans:0, exp:'鸟太太正在找绳子晾小鸟的尿布，长长的胡子刚好做了晾衣绳。'},
+  {id:'u5q5', unit:'u5', type:'choice', q:'最后，眼镜店的白菜小姐用那根胡子做了什么？', opts:['系住胡萝卜先生的眼镜，防止眼镜滑落','给他系了一个蝴蝶结','给他做了一条围巾'], ans:0, exp:'胡子系住眼镜，眼镜滑落时会被胡子稳稳拉住。胡萝卜先生终于说：“我的胡子真是太棒了！”'},
+  {id:'u5q6', unit:'u5', type:'choice', q:'胡萝卜先生对胡子的态度，从开头的“（ ）”变成了最后的“太棒了”。', opts:['发愁','骄傲','得意'], ans:0, exp:'开头他常常为浓密的胡子发愁，最后却发现胡子帮了别人，也帮了自己。'},
+  {id:'u5q7', unit:'u5', type:'judge', q:'这个故事告诉我们：让人烦恼的东西，有时也能变成帮助别人的宝贝。', ans:true, exp:'一根让人发愁的胡子，成了风筝线、晾衣绳、眼镜绳——帮助别人，也快乐自己。'},
+  {id:'u5q8', unit:'u5', type:'choice', q:'《我变成了一棵树》中，“我”为什么希望自己变成一棵树？', opts:['不想吃饭，想在外面痛痛快快地玩','想长得很高很高','想给小鸟一个家'], ans:0, exp:'“我真希望变成一棵树，这样就没人在你玩的时候叫你吃饭了。”'},
+  {id:'u5q9', unit:'u5', type:'choice', q:'“我”变成一棵树后，树上长出了什么？', opts:['各种形状的鸟窝','甜甜的果子','会唱歌的叶子'], ans:0, exp:'树上长出各种形状的鸟窝：三角形、正方形、长方形、圆形、椭圆形、菱形……'},
+  {id:'u5q10', unit:'u5', type:'choice', q:'下面哪一组小动物住进了“我”变成的树上的鸟窝？', opts:['小兔、小刺猬、小松鼠、小鸭子','老虎、狮子、大象','只有小鸟一家'], ans:0, exp:'小兔、小刺猬、小松鼠、小鸭子、小鳄鱼、小狐狸都来了，后来妈妈也来了。'},
+
+  /* ---------------- 第 6 关 多彩的童年 ---------------- */
+  {id:'u6q1', unit:'u6', type:'choice', q:'《童年的水墨画》由哪三个小标题组成？', opts:['《溪边》《江上》《林中》','《钓鱼》《游泳》《采蘑菇》','《春天》《夏天》《秋天》'], ans:0, exp:'三首小诗分别写了溪边钓鱼、江上戏水、林中采蘑菇的快乐场景。'},
+  {id:'u6q2', unit:'u6', type:'order', poem:true, q:'把《溪边》的前四句按顺序排好吧！', lines:['垂柳把溪水当作梳妆的镜子','山溪像绿玉带一样平静','人影给溪水染绿了','钓竿上立着一只红蜻蜓'], exp:'先写溪水像镜子、像绿玉带，再写人影被染绿，最后定格在钓竿上的红蜻蜓。'},
+  {id:'u6q3', unit:'u6', type:'choice', poem:true, q:'“人影给溪水染绿了”是因为什么？', opts:['溪水碧绿，倒映着垂柳和人影','人影涂了绿颜料','人在水里穿了绿衣服'], ans:0, exp:'溪水像绿玉带一样绿，垂柳和人影倒映在水中，好像被溪水染绿了。'},
+  {id:'u6q4', unit:'u6', type:'choice', q:'《肥皂泡》的作者是谁？', opts:['冰心','叶圣陶','张继楼'], ans:0, exp:'冰心原名谢婉莹，代表作有《繁星》《春水》《寄小读者》等。'},
+  {id:'u6q5', unit:'u6', type:'judge', q:'《肥皂泡》重点写的是怎样制作肥皂水。', ans:false, exp:'课文写了做肥皂泡、吹肥皂泡、看肥皂泡，重点写的是吹肥皂泡和看肥皂泡。'},
+  {id:'u6q6', unit:'u6', type:'choice', q:'看着轻悠悠的肥皂泡飞上天，《肥皂泡》中的“我”心里充满了什么？', opts:['快乐、骄傲与希望','难过与失望','害怕与紧张'], ans:0, exp:'“目送着她们，我心里充满了快乐、骄傲与希望。”'},
+  {id:'u6q7', unit:'u6', type:'choice', q:'《灰雀》中，灰雀不见了以后，列宁是怎么做的？', opts:['在周围的树林中找遍了，还问一个小男孩有没有看见','立刻批评小男孩','再也不来公园了'], ans:0, exp:'列宁在周围的树林中找遍了也没找到，才问男孩：“孩子，你看见过一只深红色胸脯的灰雀吗？”'},
+  {id:'u6q8', unit:'u6', type:'choice', q:'男孩说“没……我没看见”，这里的省略号表现出他怎样的心情？', opts:['心虚、紧张，说话断断续续','非常兴奋','正在唱歌'], ans:0, exp:'男孩吞吞吐吐，说明他心里发虚。省略号表示说话断断续续。'},
+  {id:'u6q9', unit:'u6', type:'choice', q:'第二天灰雀又回来了，列宁为什么“没再问那个男孩”？', opts:['他已经知道男孩是诚实的，想保护孩子的自尊','他忘记了这件事','他不想知道灰雀去哪儿了'], ans:0, exp:'男孩用行动改正了错误。列宁不再追问，是对孩子的尊重和信任。'},
+  {id:'u6q10', unit:'u6', type:'choice', q:'《我不能失信》中，宋庆龄为什么没有跟爸爸妈妈去伯伯家？', opts:['她答应了小珍今天教她叠花篮，要在家等她','她不喜欢伯伯家','她要在家写作业'], ans:0, exp:'为了守信，宋庆龄留在家中。她说：“我并不后悔，因为我没有失信。”'},
+
+  /* ---------------- 第 7 关 奇妙的世界 ---------------- */
+  {id:'u7q1', unit:'u7', type:'choice', q:'《火烧云》中，作者把天空的火烧云比作了哪些动物？', opts:['马、大狗、大狮子','龙、凤、麒麟','兔子、老鹰、麻雀'], ans:0, exp:'火烧云一会儿像马，一会儿像大狗，一会儿又像大狮子，变化又多又快。'},
+  {id:'u7q2', unit:'u7', type:'choice', q:'下面哪一组都是《火烧云》里写到的颜色？', opts:['红彤彤、金灿灿、半紫半黄、葡萄灰、茄子紫','碧绿、雪白、天蓝、橘红','粉红、墨绿、柠檬黄'], ans:0, exp:'课文写出火烧云颜色极多：“红彤彤、金灿灿、半紫半黄、半灰半百合色、葡萄灰、梨黄、茄子紫……”'},
+  {id:'u7q3', unit:'u7', type:'judge', q:'《火烧云》按“火烧云上来了——变化着——下去了”的顺序来写。', ans:true, exp:'课文先写晚饭后火烧云上来了，再写颜色和形状的变化，最后写火烧云下去了。'},
+  {id:'u7q4', unit:'u7', type:'choice', q:'《火烧云》的作者是谁？', opts:['萧红','冰心','峻青'], ans:0, exp:'《火烧云》节选自萧红的《呼兰河传》。'},
+  {id:'u7q5', unit:'u7', type:'choice', q:'《暴风雨来临之前》的作者是谁？', opts:['峻青','萧红','法布尔'], ans:0, exp:'课文作者是峻青，选作课文时有改动。'},
+  {id:'u7q6', unit:'u7', type:'choice', q:'《暴风雨来临之前》是按什么顺序来写景物的？', opts:['时间顺序','空间顺序','从远到近的顺序'], ans:0, exp:'课文按时间顺序，一步步写出暴风雨来临前天气、景物和人的变化。'},
+  {id:'u7q7', unit:'u7', type:'choice', q:'起风前，暴风雨来临前的景象有什么特点？', opts:['空气沉闷、万物不安、一片寂静','阳光明媚、鸟语花香','大雪纷飞、天寒地冻'], ans:0, exp:'起风前空气沉闷，乌云蔓延，牛马不安，鸟儿和昆虫躲起来，给人一种压抑、紧张的感觉。'},
+  {id:'u7q8', unit:'u7', type:'choice', q:'课文中说，“（ ）像是最初的报信者”。', opts:['新鲜的微风','一道闪电','奇形怪状的乌云'], ans:0, exp:'“新鲜的微风像是最初的报信者”，它告诉人们：风来了，暴风雨也不远了。'},
+  {id:'u7q9', unit:'u7', type:'choice', q:'《暴风雨来临之前》最后，是什么宣告“暴风雨来了”？', opts:['轰隆隆的雷声','豆大的雨点','一道彩虹'], ans:0, exp:'“突然，轰隆隆的雷声震响了天空，它告诉人们，暴风雨来了。”'},
+  {id:'u7q10', unit:'u7', type:'choice', q:'《我们奇妙的世界》是从哪两个方面来写世界的奇妙的？', opts:['天空和大地','海洋和沙漠','白天和黑夜'], ans:0, exp:'作者先写天空的珍藏（太阳、云彩、雨、星星），再写大地的珍藏（种子、水果、树木、冰雪）。'},
+
+  /* ---------------- 第 8 关 有趣的故事 ---------------- */
+  {id:'u8q1', unit:'u8', type:'choice', q:'《慢性子裁缝和急性子顾客》中，急性子顾客一共来了几次？', opts:['四次','两次','一次'], ans:0, exp:'顾客第一天要做棉袄，第二天要改夹袄，第三天要改短袖衬衫，第四天又要改春装，一共来了四次。'},
+  {id:'u8q2', unit:'u8', type:'choice', q:'顾客一次次改变主意，裁缝却说“我还没开始裁料呢”。这表现了裁缝什么特点？', opts:['性子慢，做事不急不慌','不会做衣服','故意刁难顾客'], ans:0, exp:'裁缝的慢性子正好和顾客的急性子形成对比，故事既有趣又让人思考。'},
+  {id:'u8q3', unit:'u8', type:'choice', q:'《慢性子裁缝和急性子顾客》的作者是谁？', opts:['周锐','秦文君','严文井'], ans:0, exp:'作者周锐是著名童话作家，这个故事选自他的同名童话。'},
+  {id:'u8q4', unit:'u8', type:'choice', q:'这个故事告诉我们什么道理？', opts:['做事不能太急躁，也不能太拖沓，要不急不慢、张弛有度','做衣服一定要慢慢来','急性子的人一定做不成事'], ans:0, exp:'顾客太急，裁缝太慢，两个极端都不好。做事要把握好节奏和分寸。'},
+  {id:'u8q5', unit:'u8', type:'choice', q:'《漏》中，老公公和老婆婆说的“漏”其实是指什么？', opts:['屋顶漏雨','一只厉害的怪物','一只大老虎'], ans:0, exp:'老婆婆说“我什么都不怕，就怕漏”，其实是怕下雨屋顶漏。'},
+  {id:'u8q6', unit:'u8', type:'choice', q:'《漏》中，老虎和贼为什么都拼命逃跑？', opts:['他们都以为“漏”是很可怕的东西，其实是自己吓自己','他们看见了猎人','他们想比赛跑步'], ans:0, exp:'老虎和贼都以为对方是“漏”，吓得一个驮着一个跑，一个从树上掉下来，闹出了大笑话。'},
+  {id:'u8q7', unit:'u8', type:'judge', q:'《漏》是一个民间故事。', ans:true, exp:'《漏》是民间故事，讲的是老虎和贼都想偷老公公老婆婆家的胖驴，结果闹出一连串笑话。'},
+  {id:'u8q8', unit:'u8', type:'choice', q:'《枣核》中，枣核是个怎样的孩子？', opts:['勤快、聪明、勇敢','懒惰、胆小','调皮捣蛋、爱撒谎'], ans:0, exp:'枣核虽然只有枣核那么大，却勤快、聪明、勇敢，还帮乡亲们夺回了牲口。'},
+  {id:'u8q9', unit:'u8', type:'choice', q:'《枣核》中，枣核做的两件事是？', opts:['夺回牲口、惩治县官','打跑老虎、找回牛','种出枣树、盖好房子'], ans:0, exp:'枣核先想办法帮乡亲们夺回被牵走的牲口，又机智地惩治了贪心的县官。'},
+  {id:'u8q10', unit:'u8', type:'choice', q:'读《漏》《枣核》这样的故事，怎样才能讲得吸引人？', opts:['记住情节，用上恰当的语气、表情和动作','只把标题背下来','飞快地念完就行'], ans:0, exp:'讲故事要记住情节，体会人物的语气，再加上表情和动作，故事才会生动有趣。'},
+
+  /* ---------------- 积累宝库 ---------------- */
+  {id:'bq1', unit:'bonus', type:'choice', q:'《忆江南》中“风景旧曾谙”的“谙”是什么意思？', opts:['熟悉','陌生','黑暗'], ans:0, exp:'“谙”是熟悉的意思：江南的风景，我从前就很熟悉。'},
+  {id:'bq2', unit:'bonus', type:'choice', poem:true, q:'补全《忆江南》：“日出江花红胜火，春来江水（ ）。”', opts:['绿如蓝','碧于天','清如许'], ans:0, exp:'“蓝”指蓝草，古人用它提取染料。江水绿得像蓝草一样，写出了江南春水的颜色。'},
+  {id:'bq3', unit:'bonus', type:'choice', q:'下面哪个成语比喻“做了多余的事，反而把事情弄糟”？', opts:['画蛇添足','胸有成竹','画龙点睛'], ans:0, exp:'画蛇时已经画好了，又给蛇添上脚，结果蛇不成蛇——多此一举。'},
+  {id:'bq4', unit:'bonus', type:'choice', q:'“刻舟求剑”比喻什么？', opts:['死守老办法，不懂得根据情况的变化变通','认真做记号','宝剑非常珍贵'], ans:0, exp:'船在走，剑掉在水里不动，在船上刻记号去找剑，当然找不到。'},
+  {id:'bq5', unit:'bonus', type:'choice', q:'“见善则迁，有过则改”出自哪部经典？', opts:['《周易》','《论语》','《左传》'], ans:0, exp:'这句话出自《周易》，意思是：见到美好的品行就努力学习，有了过错就改正。'},
+  {id:'bq6', unit:'bonus', type:'choice', poem:true, q:'“独怜幽草涧边生，上有黄鹂深树鸣”出自哪首诗？', opts:['《滁州西涧》','《大林寺桃花》','《忆江南》'], ans:0, exp:'出自唐代韦应物的《滁州西涧》。后两句是“春潮带雨晚来急，野渡无人舟自横”。'},
+  {id:'bq7', unit:'bonus', type:'choice', q:'“不入虎穴，焉得虎子”的意思最接近下面哪一项？', opts:['不冒风险、不亲身实践，就难以取得成功','老虎洞里一定有虎崽','进老虎洞一定要小心'], ans:0, exp:'“焉”是“怎么”的意思：不进入老虎洞，怎么能捉到小老虎呢？'},
+  {id:'bq8', unit:'bonus', type:'choice', q:'“近朱者赤，近墨者黑”告诉我们什么？', opts:['环境对人的影响很大，要和好的人交朋友','红色和黑色都很好看','画画要用朱砂和墨'], ans:0, exp:'靠近朱砂容易变红，靠近墨容易变黑。比喻跟好人学好，跟坏人学坏。'},
+  {id:'bq9', unit:'bonus', type:'choice', poem:true, q:'“人间四月芳菲尽，山寺桃花始盛开”的作者是谁？', opts:['白居易','韦应物','杜甫'], ans:0, exp:'出自唐代白居易的《大林寺桃花》。山下花已谢，山上桃花才开，诗人又惊又喜。'},
+  {id:'bq10', unit:'bonus', type:'choice', q:'中医看病讲究“四诊”，指的是哪四诊？', opts:['望、闻、问、切','望、触、叩、听','视、触、叩、听'], ans:0, exp:'“望”是看气色，“闻”是听声音，“问”是问症状，“切”是按脉搏。'}
+];
+
+var UNIT_MAP = {};
+UNITS.forEach(function(u){ UNIT_MAP[u.id] = u; });
+var BANK = {};
+QUESTIONS.forEach(function(q){ BANK[q.id] = q; });
+
+/* ============================================================
+   知识点讲解（每个单元 4–5 张知识卡）
+   每张卡：tag 标签 / title 标题 / lead 一句话导读 / items 讲解要点 / tip 记忆小妙招
+   ============================================================ */
+var KNOWLEDGE = {
+  u1: [
+    {id:'k1-1', tag:'古诗', title:'古诗三首 + 《忆江南》', lead:'这一单元的古诗都写春天，记住“诗题—作者—名句”三件事就不怕考。',
+      items:[
+        {h:'《绝句》', t:'唐·杜甫。迟日江山丽，春风花草香。泥融飞燕子，沙暖睡鸳鸯。写了春日、春风、燕子、鸳鸯四幅画面。'},
+        {h:'《惠崇春江晚景》', t:'宋·苏轼为画家惠崇的画写的题画诗。竹外桃花三两枝，春江水暖鸭先知。蒌蒿满地芦芽短，正是河豚欲上时。'},
+        {h:'《三衢道中》', t:'宋·曾几。梅子黄时日日晴，小溪泛尽却山行。绿阴不减来时路，添得黄鹂四五声。“却”是“再、又”的意思。'},
+        {h:'《忆江南》', t:'唐·白居易的词。江南好，风景旧曾谙。日出江花红胜火，春来江水绿如蓝。能不忆江南？“谙”是熟悉，“蓝”指蓝草。'}
+      ],
+      tip:'读诗先看题目：题目里有地点的（三衢道中），多半写旅途；题目里有画家的（惠崇春江晚景），往往是题画诗。'},
+    {id:'k1-2', tag:'课文', title:'《燕子》：抓住外形写可爱', lead:'作者写燕子，先写样子，再写它在春天里飞来飞去，字里行间都是喜爱。',
+      items:[
+        {h:'外形', t:'羽毛乌黑光亮，翅膀轻快有力，尾巴像剪刀——三个特点凑成一只可爱活泼的小燕子。'},
+        {h:'比喻', t:'“剪刀似的尾巴”把尾巴比作剪刀，写出尾巴分叉的形状；“赶集似的聚拢来”写出春天的热闹。'},
+        {h:'情感', t:'“多么有趣的一幅图画呀！”作者把春天和燕子当成一幅画来赞美。'}
+      ],
+      tip:'写小动物外形，可以学课文“先总说，再分写羽毛、翅膀、尾巴”。'},
+    {id:'k1-3', tag:'课文', title:'《荷花》：看荷花，想荷花', lead:'叶圣陶爷爷看荷花看得入了迷，把自己也想成了一朵荷花。',
+      items:[
+        {h:'比喻', t:'“荷叶挨挨挤挤的，像一个个碧绿的大圆盘。”写出荷叶又多又绿又圆。'},
+        {h:'写荷花', t:'白荷花从荷叶间“冒”出来，有的才展开两三片花瓣，有的全展开了，有的还是花骨朵儿。'},
+        {h:'想象', t:'“我”忽然觉得自己仿佛就是一朵荷花——这是看入迷后产生的想象，不是真的变成了荷花。'}
+      ],
+      tip:'阅读题问“为什么说……”，先回到课文找“仿佛、好像”这类词，答案往往就在附近。'},
+    {id:'k1-4', tag:'课文', title:'《昆虫备忘录》：给昆虫建档案', lead:'汪曾祺爷爷用轻松有趣的话，记下了几种小昆虫的特点。',
+      items:[
+        {h:'花大姐', t:'就是瓢虫。它有朱红的硬翅，上面有小圆点，叫“星”。'},
+        {h:'复眼', t:'蜻蜓、苍蝇都有复眼。“凡是有复眼的昆虫，视觉都很灵敏。”'},
+        {h:'独角仙', t:'个头大，头顶有一只像犀牛角一样的角，力气很大。'},
+        {h:'蚂蚱', t:'课文里写了尖头绿蚂蚱和土蚂蚱，还写了作者对它们的观察和疑问。'}
+      ],
+      tip:'“备忘录”就是随手记下重要的事。读这篇课文，可以学着给每种昆虫做一张“名字—样子—特点”小卡片。'},
+    {id:'k1-5', tag:'字词', title:'易读错、易写错的字词', lead:'这些词语都来自本单元课文，读准、写对，基础分就稳了。',
+      items:[
+        {h:'容易读错', t:'鸳鸯（yuān yāng）、河豚（tún）、蒌蒿（lóu hāo）、闲散（sǎn）、伶俐（líng lì）、挨挨挤挤（āi āi jǐ jǐ）、莲蓬（lián peng）、衣裳（yī shang）。'},
+        {h:'容易写错', t:'“燕”上面是“廿”，别少写一横；“融”左边是“鬲”，下面是“虫”；“瓣”中间是“瓜”，和“辫（辫子）、辩（辩论）”区分开；“舞”中间是四竖。'},
+        {h:'多音字', t:'散：sǎn（闲散、散装）／sàn（散步、散会）；挨：āi（挨挨挤挤）／ái（挨打、挨饿）；骨：gū（花骨朵儿）／gǔ（骨头）。'}
+      ],
+      tip:'多音字放到词语里记：记“闲散 sǎn”，就不会把“散步 sàn”读错。'}
+  ],
+  u2: [
+    {id:'k2-1', tag:'文言文', title:'《守株待兔》：短短几句的文言寓言', lead:'这是本册唯一的文言文课文，读懂每个字的意思，就能明白整篇的道理。',
+      items:[
+        {h:'原文', t:'宋人有耕者。田中有株。兔走触株，折颈而死。因释其耒而守株，冀复得兔。兔不可复得，而身为宋国笑。'},
+        {h:'重点字词', t:'走：跑；触：撞；因：于是；释：放下；耒（lěi）：古代的一种农具；冀：希望；复：再。'},
+        {h:'故事', t:'农夫偶然捡到一只撞死在树桩上的兔子，就放下农具天天守着，结果再也没等到兔子，反而被宋国人笑话。'},
+        {h:'道理', t:'不能心存侥幸，把偶然的运气当成本事；不劳动，就不会有好结果。'}
+      ],
+      tip:'学文言文先“逐字对译”：走=跑、释=放下、冀=希望，记牢这三个字，很多题都能答上。'},
+    {id:'k2-2', tag:'课文', title:'《会摇尾巴的狼》：会伪装不等于变善良', lead:'狼掉进陷阱，装成狗骗老山羊，可尾巴和本性还是把它出卖了。',
+      items:[
+        {h:'狼的骗术', t:'它说自己是又忠诚又驯良的狗，还“使劲摇尾巴”，想让老山羊心软救它。'},
+        {h:'老山羊的观察', t:'老山羊不轻信，看到狼“硬尾巴”就知道：狗的尾巴是软的，狼再会摇尾巴也还是凶恶的狼。'},
+        {h:'寓意', t:'坏人的本性不会改变，不能被花言巧语迷惑；要善于观察、看清本质、保持警惕。'}
+      ],
+      tip:'问“老山羊怎样识破狼的”，答案要落在观察到的细节：硬尾巴。'},
+    {id:'k2-3', tag:'课文', title:'《鹿角和鹿腿》：好看的未必有用', lead:'鹿喜欢美丽的角、嫌弃难看的腿，可真正救它命的却是那四条腿。',
+      items:[
+        {h:'鹿的态度', t:'一开始：鹿角美丽，鹿腿太细、太难看；后来：角被树枝挂住，腿却帮它狮口逃生。'},
+        {h:'对比', t:'美丽的鹿角差点送命，难看的鹿腿救了命——前后形成鲜明对比。'},
+        {h:'道理', t:'物各有所长、各有所短。不能只看外表，要看有没有实际用处。'}
+      ],
+      tip:'寓言故事常有一个“转折”，抓住鹿“差点送命—脱险”的转折点，就能说出道理。'},
+    {id:'k2-4', tag:'课文', title:'《池子与河流》：诗一样的寓言', lead:'俄国寓言家克雷洛夫用池子和河流的对话，讲了两种完全不同的人生态度。',
+      items:[
+        {h:'池子', t:'贪图安静、安逸，觉得躺着不动最舒服，最后干涸了，长满青苔。'},
+        {h:'河流', t:'遵循自然规律，永不停息地奔流，给人们带来好处，至今长流不断。'},
+        {h:'寓意', t:'才能不用就会退化；勤劳、奉献才能有所作为，贪图安逸只会一事无成。'}
+      ],
+      tip:'课文用“池子、河流”两种结果对比，记住“池子干涸、河流长流”就记住了寓意。'},
+    {id:'k2-5', tag:'成语', title:'寓言成语：学会看比喻义', lead:'很多成语都来自寓言，字面是一个故事，实际在讲一个道理。',
+      items:[
+        {h:'邯郸学步', t:'到邯郸学别人走路，没学会，连自己原来怎么走都忘了。比喻盲目模仿别人，反而丢掉自己原有的本领。'},
+        {h:'滥竽充数', t:'不会吹竽的人混在乐队里凑数。比喻没有真才实学的人混在行家里充数。'},
+        {h:'掩耳盗铃', t:'捂住耳朵去偷铃铛，以为自己听不见别人也听不见。比喻自己欺骗自己。'},
+        {h:'自相矛盾', t:'卖矛又卖盾，话前后打架。比喻说话做事前后抵触。'},
+        {h:'井底之蛙', t:'井底的青蛙以为天只有井口那么大。比喻见识短浅。'}
+      ],
+      tip:'成语不能只看字面：邯郸学步不是“学走路”，而是“盲目模仿”。'}
+  ],
+  u3: [
+    {id:'k3-1', tag:'课文', title:'《海底世界》：总分结构，写清楚', lead:'课文开头一句话就告诉我们海底是个怎样的世界，后面分两方面写，条理特别清楚。',
+      items:[
+        {h:'中心句', t:'“海底真是个景色奇异、物产丰富的世界。”全文围绕这句话，从“景色奇异”和“物产丰富”两个方面来写。'},
+        {h:'动物的运动', t:'海参靠肌肉伸缩爬行，每小时前进四米；梭子鱼每小时能游几十千米；乌贼和章鱼向前喷水，利用反推力迅速后退。'},
+        {h:'说明方法', t:'用具体数字写速度（列数字）；拿海参和梭子鱼比快慢（作比较）；把海底的声音写成“窃窃私语”（拟人），说它们像蜜蜂嗡嗡、小鸟啾啾、小狗汪汪（打比方）。'},
+        {h:'结尾', t:'“海底真是个景色奇异、物产丰富的世界。”和开头呼应，首尾照应。'}
+      ],
+      tip:'读说明文先找中心句——常在开头或结尾，找到它，整篇结构就清楚了。'},
+    {id:'k3-2', tag:'课文', title:'《石蜂》：像科学家一样做实验', lead:'法布尔用一次实验证明：石蜂回家不是靠记住路，而是靠一种我们还不完全明白的本领。',
+      items:[
+        {h:'作者', t:'法布尔，法国昆虫学家，写有《昆虫记》。'},
+        {h:'实验目的', t:'验证石蜂不是靠记忆力辨认方向。'},
+        {h:'实验过程', t:'①捉石蜂放进纸袋，让女儿在蜂窝旁等着；②带着石蜂走到四公里外；③在石蜂身上做白色记号；④打开纸袋放飞；⑤记录飞回来的数量和时间。'},
+        {h:'实验结果', t:'将近两点放飞，两点四十分就有两只飞回；第二天检查，二十只左右中至少有十五只带着白色记号回了家。'},
+        {h:'用词准确', t:'“大概”“几乎”“至少”表示推测或范围，删掉就变成绝对的说法，不符合事实。'}
+      ],
+      tip:'记实验步骤，用“装—走—做记号—放—数”五个字串起来，排序题就不会错。'},
+    {id:'k3-3', tag:'课文', title:'《小虾》：观察入微才写得生动', lead:'作者把缸里的小虾当成小伙伴，天天看，才写出它们有趣的样子和脾气。',
+      items:[
+        {h:'课文写了什么', t:'写了“我”养在缸里的小虾自在生活、脾气不好、和同伴搏斗的样子，写出了小虾的有趣和可爱。'},
+        {h:'脾气不好', t:'要是你用小竹枝去动动那些正在休息的小虾，它们会立刻蹦开，一路上像生了气似的，不停地舞动着前面那双细长的脚。'},
+        {h:'写生动', t:'作者抓住了“蹦、舞动、摔”等动作，把小虾当人来写，读起来特别有趣。'}
+      ],
+      tip:'写小动物，先连续观察几天，再抓一个最有意思的瞬间来写。'},
+    {id:'k3-4', tag:'方法', title:'观察与说明：把发现写清楚', lead:'这一单元教我们两件事：像法布尔一样用词准确，像《小虾》一样细致观察。',
+      items:[
+        {h:'用词准确', t:'“大概”“几乎”“至少”“左右”表示估计，不能随便删；删了就变成绝对的说法，意思变了。'},
+        {h:'列数字', t:'“每小时只能前进四米”“两点四十分”用数字把特点写具体。'},
+        {h:'作比较', t:'海参爬得慢，梭子鱼游得快，一比较，慢和快都更清楚了。'},
+        {h:'细致观察', t:'观察要有顺序（先看整体，再看局部），要抓住动作和变化，还要把自己的感受写进去。'}
+      ],
+      tip:'回答“这个词能不能删”分三步：①表态不能删；②说这个词的意思；③说删了会怎样。'}
+  ],
+  u4: [
+    {id:'k4-1', tag:'古诗', title:'古诗三首：三个节日三首诗', lead:'这一单元的三首诗都和传统节日有关，记住“节日—习俗—名句”。',
+      items:[
+        {h:'《元日》', t:'宋·王安石。爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符。“元日”指农历正月初一，就是春节。习俗：放爆竹、换桃符。'},
+        {h:'《清明》', t:'唐·杜牧。清明时节雨纷纷，路上行人欲断魂。借问酒家何处有，牧童遥指杏花村。写清明时节的细雨和行人的愁绪。'},
+        {h:'《九月九日忆山东兄弟》', t:'唐·王维。独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。重阳节习俗：登高、插茱萸。王维写这首诗时才十七岁。'}
+      ],
+      tip:'背诗先背名句：“爆竹声中一岁除”“路上行人欲断魂”“每逢佳节倍思亲”，三句对应三个节日。'},
+    {id:'k4-2', tag:'课文', title:'《纸的发明》：蔡伦改进造纸术', lead:'纸的发明和改进，是中国对世界文明的伟大贡献之一。',
+      items:[
+        {h:'四大发明', t:'造纸术、印刷术、指南针、火药，是我国古代四大发明。'},
+        {h:'纸出现之前', t:'古人把字刻在龟甲、兽骨、竹片、木片上，或者写在帛上——笨重或者昂贵，都不方便。'},
+        {h:'蔡伦改进', t:'东汉时，蔡伦吸收前人经验，用树皮、麻头、破布、旧渔网等原料造纸，原料容易找、价格便宜，适合大多数人使用。'},
+        {h:'影响', t:'这种造纸方法首先传到邻近的朝鲜半岛和日本，后来又传到阿拉伯世界和欧洲，纸逐渐成为全世界通用的书写材料。'}
+      ],
+      tip:'蔡伦是“改进”造纸术，不是“发明”纸——这个词经常考。'},
+    {id:'k4-3', tag:'课文', title:'《赵州桥》：坚固又美观', lead:'一座一千四百多年前的石桥，至今稳稳地横跨在洨河上，靠的是古人的智慧。',
+      items:[
+        {h:'基本信息', t:'隋朝石匠李春设计并参加建造，距今已有一千四百多年，是世界闻名的石拱桥。'},
+        {h:'坚固', t:'一个大拱，两边各有两个小拱。既减轻了桥身的重量，又节省了石料，发大水时还能让水从四个小拱流过。'},
+        {h:'美观', t:'栏板上雕刻着精美的图案：有相互缠绕的龙，有双龙戏珠，还有刻着浪花的龙。'},
+        {h:'过渡句', t:'“赵州桥不但坚固，而且美观。”承接上文“坚固”，引出下文“美观”，起承上启下的作用。'}
+      ],
+      tip:'看到“不但……而且……”，十有八九是过渡句：前一半总结上文，后一半开启下文。'},
+    {id:'k4-4', tag:'课文', title:'《一幅名扬中外的画》：《清明上河图》', lead:'一幅画，画下了八百多年前一座都城的繁华。',
+      items:[
+        {h:'基本信息', t:'北宋画家张择端画的《清明上河图》，距今已有八百多年，现在珍藏在北京故宫博物院。'},
+        {h:'画了什么', t:'画的是北宋都城汴京（今河南开封）热闹的街市：有各种各样的人、热闹的店铺和街市，还有一座大拱桥。'},
+        {h:'名扬中外', t:'人物多、街市热闹，桥北头的一个情景被画得生动传神，让这幅画名扬中外。'}
+      ],
+      tip:'别把作者记错：《清明上河图》——张择端；《洛神赋图》——顾恺之；《千里江山图》——王希孟。'},
+    {id:'k4-5', tag:'文化', title:'传统文化常识：四宝、四好、四诊', lead:'这些文化常识经常出现在“日积月累”和选择题里，成对记更牢。',
+      items:[
+        {h:'文房四宝', t:'笔、墨、纸、砚——书房里的四样宝贝。'},
+        {h:'雅人四好', t:'琴、棋、书、画——古代读书人的四种雅好。'},
+        {h:'花中君子', t:'梅、兰、竹、菊——四种花各有品格，被称为“花中四君子”。'},
+        {h:'中医四诊', t:'望、闻、问、切——看气色、听声音、问症状、按脉搏。'},
+        {h:'四大发明', t:'造纸术、印刷术、指南针、火药。'}
+      ],
+      tip:'把四组词排成表格读三遍：“笔墨纸砚、琴棋书画、梅兰竹菊、望闻问切”。'}
+  ],
+  u5: [
+    {id:'k5-1', tag:'课文', title:'《胡萝卜先生的长胡子》：一根胡子帮了一路', lead:'一个“近视漏刮胡子”的小意外，引出了一串温暖又有趣的故事。',
+      items:[
+        {h:'起因', t:'胡萝卜先生近视，又匆匆忙忙刮胡子，漏刮了下巴右边的一根。'},
+        {h:'经过', t:'胡子沾到了果酱，果酱成了营养品，胡子越走越长：男孩剪下一段做风筝线；鸟太太剪下一段晾小鸟的尿布。'},
+        {h:'结局', t:'眼镜店的白菜小姐用胡子系住胡萝卜先生的眼镜，眼镜滑落时会被稳稳拉住。他说：“我的胡子真是太棒了！”'},
+        {h:'态度变化', t:'以前常为浓密的胡子发愁，最后发现胡子能帮助别人，也能帮自己。'}
+      ],
+      tip:'复述故事用“起因—经过—结果”三句话，再添上“谁用它做了什么”。'},
+    {id:'k5-2', tag:'课文', title:'《我变成了一棵树》：把自己想成别的东西', lead:'不想吃饭的“我”希望变成一棵树，结果真的长出了各种形状的鸟窝。',
+      items:[
+        {h:'起因', t:'“我真希望变成一棵树，这样就没人在你玩的时候叫你吃饭了。”'},
+        {h:'想象奇特', t:'树上长出的不是果子，而是各种形状的鸟窝：三角形、正方形、长方形、圆形、椭圆形、菱形……'},
+        {h:'有趣的情节', t:'小兔、小刺猬、小松鼠、小鸭子、小鳄鱼、小狐狸都住进来，妈妈也来了，还带来了好吃的。'},
+        {h:'回到现实', t:'“我”馋得流口水，滴到小动物身上，大家以为下雨了；原来妈妈早就知道“我”变成了树。'}
+      ],
+      tip:'编想象故事，可以学课文“把自己变成别的东西”，再想：会发生什么？谁会来？最后怎么变回来？'},
+    {id:'k5-3', tag:'方法', title:'奇妙的想象：把故事编下去', lead:'想象不是胡思乱想，要“顺着一个有趣的想法往下想”。',
+      items:[
+        {h:'第一步：想开头', t:'用“如果……会怎样”开头：如果我变成了一朵云、如果铅笔会说话……'},
+        {h:'第二步：编经过', t:'顺着想：会遇到谁？发生什么麻烦？怎么解决？加入对话、动作和心情。'},
+        {h:'第三步：写结尾', t:'可以回到现实，也可以留一个惊喜。'},
+        {h:'续编故事', t:'《胡萝卜先生的长胡子》后面，胡子还可能被谁捡到？用来做什么？只要合情合理就精彩。'}
+      ],
+      tip:'写想象作文，开头一句“如果……”，故事就成功了一半。'},
+    {id:'k5-4', tag:'字词', title:'易错字词', lead:'本单元课文长、生字多，抓住几个容易混的字就够用。',
+      items:[
+        {h:'读准字音', t:'胡萝卜（hú luó bo）、漏（lòu）、沾（zhān）、晾（liàng）、尿布（niào bù）、形状（xíng zhuàng）、鳄鱼（è yú）、刺猬（cì wei）。'},
+        {h:'写对字形', t:'“愁”上面是“秋”不是“禾”；“沾”是三点水，别写成“粘”；“晾”是日字旁，和“凉”区别开；“鳄”是鱼字旁。'},
+        {h:'量词搭配', t:'一根胡子、一段胡子、一个鸟窝、一只刺猬、一条鳄鱼。'}
+      ],
+      tip:'形近字放一起比一比：沾（沾到水）—粘（粘贴）；晾（晾衣服）—凉（凉水）。'}
+  ],
+  u6: [
+    {id:'k6-1', tag:'诗歌', title:'《童年的水墨画》：三首小诗三幅画', lead:'张继楼用三首小诗，写出了孩子们钓鱼、戏水、采蘑菇的快乐。',
+      items:[
+        {h:'《溪边》', t:'写钓鱼。“垂柳把溪水当作梳妆的镜子，山溪像绿玉带一样平静。”人影被溪水染绿，钓竿上立着红蜻蜓；忽然“扑腾”一声，人影碎了，草地上蹦跳着鱼儿和笑声。'},
+        {h:'《江上》', t:'写戏水。孩子们像刚下水的鸭群，拨动浪花；“水葫芦”一下钻入水中，出水时只见一阵水花两排银牙。'},
+        {h:'《林中》', t:'写雨后采蘑菇。小蘑菇戴一顶斗笠钻出泥土，孩子们戴着斗笠在松林里，斗笠像蘑菇一样。'},
+        {h:'共同点', t:'三首诗都写童年生活的快乐，都用了比喻，画面感很强。'}
+      ],
+      tip:'“人影给溪水染绿了”不是人变绿了，而是碧绿的溪水倒映着人影。'},
+    {id:'k6-2', tag:'课文', title:'《肥皂泡》：冰心奶奶的童年', lead:'吹肥皂泡是许多人都玩过的游戏，冰心奶奶把它写得又美又梦幻。',
+      items:[
+        {h:'作者', t:'冰心，原名谢婉莹，代表作有《繁星》《春水》《寄小读者》等。'},
+        {h:'顺序', t:'做肥皂泡 → 吹肥皂泡 → 看肥皂泡。重点写吹和看，做肥皂水只是一笔带过。'},
+        {h:'肥皂泡的样子', t:'“五色的浮光，在那轻清透明的球面上乱转”“光影零乱”，写出肥皂泡的轻、圆、透明和色彩美。'},
+        {h:'想象与心情', t:'看着肥皂泡轻悠悠地飞上天，“我心里充满了快乐、骄傲与希望”。'}
+      ],
+      tip:'阅读题问“课文重点写什么”，就看哪部分写得最详细——本课是“吹”和“看”。'},
+    {id:'k6-3', tag:'课文', title:'《灰雀》：尊重孩子的列宁', lead:'一只灰雀不见了，列宁没有责备，而是用信任等回了孩子的诚实。',
+      items:[
+        {h:'灰雀', t:'公园里有三只灰雀，两只胸脯是粉红的，一只胸脯是深红的，它们常在枝头欢蹦乱跳地唱歌。'},
+        {h:'列宁的做法', t:'灰雀不见了，列宁在周围的树林中找遍了，才问小男孩有没有看见。'},
+        {h:'男孩的变化', t:'男孩说“没……我没看见”，说话断断续续，心里发虚；后来他被列宁的话打动，第二天灰雀又回来了。'},
+        {h:'为什么不再问', t:'列宁知道男孩是诚实的，不再追问是为了保护孩子的自尊心——这是对孩子的尊重和信任。'}
+      ],
+      tip:'读人物对话，注意省略号和语气词，它们常常藏着人物的心情。'},
+    {id:'k6-4', tag:'课文', title:'《我不能失信》：说到就要做到', lead:'宋庆龄小时候为了一个约定，放弃了一次好玩的出行。',
+      items:[
+        {h:'起因', t:'爸爸妈妈要去伯伯家，宋庆龄也很想去，可是她答应了小珍今天来家里，教她叠花篮。'},
+        {h:'选择', t:'她留下来等小珍，一个人在家等了一上午，小珍没有来。'},
+        {h:'她的话', t:'“一个人在家，是很没劲。可是，我并不后悔，因为我没有失信。”'},
+        {h:'道理', t:'诚实守信是中华民族的传统美德；答应别人的事，就要尽力做到。'}
+      ],
+      tip:'写“守信”的作文，可以学课文：先写“想去”，再写“选择留下”，最后写“不后悔”，对比更打动人。'},
+    {id:'k6-5', tag:'标点', title:'省略号和引号的作用', lead:'标点符号也会“说话”，读懂了它，就读懂了人物的心情。',
+      items:[
+        {h:'省略号（一）', t:'表示说话断断续续：“没……我没看见。”写出男孩心虚、紧张。'},
+        {h:'省略号（二）', t:'表示内容省略或列举未尽：“红的、黄的、紫的……”'},
+        {h:'引号（一）', t:'表示直接引用别人说的话。'},
+        {h:'引号（二）', t:'表示特殊含义：“水葫芦”不是真的水葫芦，而是指水性好的孩子。'}
+      ],
+      tip:'题目问“省略号表现了什么”，多半是“说话断断续续”或“内容省略”，要结合上下文判断。'}
+  ],
+  u7: [
+    {id:'k7-1', tag:'课文', title:'《火烧云》：颜色多、形状变', lead:'萧红把傍晚的火烧云写得像一幅会动的画。',
+      items:[
+        {h:'作者与出处', t:'萧红，节选自《呼兰河传》。'},
+        {h:'写作顺序', t:'火烧云上来了 → 火烧云变化着 → 火烧云下去了。'},
+        {h:'颜色变化', t:'红彤彤、金灿灿、半紫半黄、半灰半百合色、葡萄灰、梨黄、茄子紫……用“一会儿……一会儿……”写出颜色多、变化快。'},
+        {h:'形状变化', t:'一会儿像马，一会儿像大狗，一会儿像大狮子；“跪着”“跑”“蹲着”等词语写出动态变化。'}
+      ],
+      tip:'写景时学一学课文：先写景物“什么样”，再写它“怎么变”，用上“一会儿……一会儿……”。'},
+    {id:'k7-2', tag:'课文', title:'《暴风雨来临之前》：按时间顺序写变化', lead:'峻青把暴风雨来临前的一刻写得紧张又压抑，仿佛空气都绷紧了。',
+      items:[
+        {h:'写作顺序', t:'按时间顺序：起风前 → 起风了 → 风大了、乌云来了 → 电闪雷鸣 → 雷声震响，宣告暴风雨来了。'},
+        {h:'起风前', t:'空气沉闷，乌云蔓延，牛马不安，鸟儿和昆虫躲起来，一片寂静，让人感到压抑、紧张。'},
+        {h:'关键的句子', t:'“新鲜的微风像是最初的报信者。”——微风一吹，暴风雨就不远了。'},
+        {h:'结尾', t:'“突然，轰隆隆的雷声震响了天空，它告诉人们，暴风雨来了。”'}
+      ],
+      tip:'写景按“时间顺序”最清楚：先……接着……然后……最后……'},
+    {id:'k7-3', tag:'课文', title:'《我们奇妙的世界》：天空与大地', lead:'作者说“这是一个奇妙的世界，一切看上去都是有生命的”。',
+      items:[
+        {h:'总起句', t:'“这是一个奇妙的世界，一切看上去都是有生命的。”'},
+        {h:'天空的珍藏', t:'按一天的时间顺序：清晨的太阳、白天的云彩和雨、傍晚的落日、夜晚的星星。'},
+        {h:'大地的珍藏', t:'按四季顺序：春天种子发芽、夏天水果成熟、秋天树叶变黄、冬天冰雪融化。'},
+        {h:'总结', t:'“是的，世界上存在的奇妙的事物是无穷的，只要我们去寻找。”'}
+      ],
+      tip:'课文结构是“总—分—总”：开头总起，中间分天空和大地写，结尾总结。'},
+    {id:'k7-4', tag:'方法', title:'写景的方法：抓变化、写生动', lead:'本单元三篇课文都是写景佳作，把方法学过来，写景作文就不难。',
+      items:[
+        {h:'顺序清楚', t:'可以按时间顺序（《火烧云》《暴风雨来临之前》），可以按一天、四季（《我们奇妙的世界》），也可以按空间顺序。'},
+        {h:'抓住变化', t:'写云的颜色和形状变化、写风来前和来后的变化，景物才“活”起来。'},
+        {h:'用上修辞', t:'比喻、拟人让景物会说话：“云彩像棉花糖”“树叶在跳舞”。'},
+        {h:'动静结合', t:'写景时既写静态的样子，也写动态的变化，画面更丰富。'}
+      ],
+      tip:'写景之前先列个顺序：时间？空间？再选两三个最有特点的时刻来写。'}
+  ],
+  u8: [
+    {id:'k8-1', tag:'课文', title:'《慢性子裁缝和急性子顾客》：一急一慢，笑料不断', lead:'一个急得一天一个主意，一个慢得连料还没裁，性格对比就是故事最大的笑点。',
+      items:[
+        {h:'作者', t:'周锐，著名童话作家。'},
+        {h:'急性子顾客', t:'第一天要做棉袄；第二天要改成夹袄；第三天要改成短袖衬衫；第四天又要改成春装——一共来了四次。'},
+        {h:'慢性子裁缝', t:'总是慢悠悠地说“我还没开始裁料呢”，所以顾客怎么改都来得及。'},
+        {h:'写法与道理', t:'用对话推动情节，用性格对比制造幽默。做事不能太急躁，也不能太拖沓，要不急不慢、把握好节奏。'}
+      ],
+      tip:'梳理这类故事，画一条“时间—要求”的线：第一天、第二天、第三天、第四天各要什么，一目了然。'},
+    {id:'k8-2', tag:'课文', title:'《漏》：民间故事的误会和巧合', lead:'一个“漏”字，把老虎和贼吓得屁滚尿流，原来是自己吓自己。',
+      items:[
+        {h:'什么是“漏”', t:'老公公和老婆婆说“我什么都不怕，就怕漏”，其实怕的是下雨屋顶漏雨。'},
+        {h:'误会', t:'老虎和贼都想偷老公公和老婆婆家的胖驴，却把对方当成了可怕的“漏”：贼骑在老虎背上逃，老虎以为背上驮着“漏”，一个拼命跑，一个拼命抓。'},
+        {h:'巧合', t:'贼从树上掉下来，正好掉到老虎背上，一连串巧合闹出大笑话。'},
+        {h:'民间故事的特点', t:'口耳相传，情节夸张，充满误会和巧合，幽默有趣。'}
+      ],
+      tip:'复述《漏》，抓住三样：谁想偷驴、谁被当成“漏”、最后闹出什么笑话。'},
+    {id:'k8-3', tag:'课文', title:'《枣核》：小小身体，大大智慧', lead:'一个只有枣核那么大的孩子，却让乡亲们扬眉吐气。',
+      items:[
+        {h:'人物特点', t:'勤快、聪明、勇敢。'},
+        {h:'第一件事', t:'帮乡亲们夺回被县官牵走的牲口。'},
+        {h:'第二件事', t:'机智地惩治了贪心的县官——他身子小、动作灵活，把县官捉弄得毫无办法。'},
+        {h:'民间故事的想象', t:'人只有枣核那么大，却本领高强——这是民间故事奇特的想象。'}
+      ],
+      tip:'比较《漏》和《枣核》：都充满想象，都是民间故事，结局都是坏人吃亏、好人开心。'},
+    {id:'k8-4', tag:'方法', title:'复述故事：讲得清楚又吸引人', lead:'读了好故事，还要会讲。会讲故事，是了不起的本领。',
+      items:[
+        {h:'记住情节', t:'先说清起因、经过、结果，再记关键细节。可以借助表格、关键词或画情节线。'},
+        {h:'用上语气', t:'急性子的话读得快而急，慢性子的话读得慢悠悠，让人物“活”起来。'},
+        {h:'加上表情和动作', t:'讲到紧张处放慢声音，讲到有趣处笑一笑，再配几个动作，故事更吸引人。'},
+        {h:'展开想象', t:'故事讲完后，还可以续编：“后来，胡萝卜先生的长胡子又……”'}
+      ],
+      tip:'复述前先在心里回答三个问题：先发生了什么？接着呢？最后呢？'}
+  ],
+  bonus: [
+    {id:'kb-1', tag:'古诗', title:'三首必背古诗词', lead:'积累宝库里的诗词，都是名句中的名句，背熟、会写、懂意思。',
+      items:[
+        {h:'《忆江南》', t:'唐·白居易。江南好，风景旧曾谙。日出江花红胜火，春来江水绿如蓝。能不忆江南？谙：熟悉；蓝：蓝草，叶子可制染料。'},
+        {h:'《滁州西涧》', t:'唐·韦应物。独怜幽草涧边生，上有黄鹂深树鸣。春潮带雨晚来急，野渡无人舟自横。'},
+        {h:'《大林寺桃花》', t:'唐·白居易。人间四月芳菲尽，山寺桃花始盛开。长恨春归无觅处，不知转入此中来。'},
+        {h:'《元日》《清明》', t:'也是常考诗：王安石《元日》写春节，杜牧《清明》写清明。'}
+      ],
+      tip:'白居易的两首（《忆江南》《大林寺桃花》）一起记，作者不容易混。'},
+    {id:'kb-2', tag:'成语', title:'成语里的道理', lead:'每个成语背后都有一个故事，记住了故事，就记住了意思。',
+      items:[
+        {h:'画蛇添足', t:'蛇本来没有脚，画蛇时添上脚，反而弄巧成拙。比喻做了多余的事，把事情弄糟。'},
+        {h:'刻舟求剑', t:'剑掉进水里，却在船上刻记号去找。比喻死守老办法，不懂得根据变化变通。'},
+        {h:'邯郸学步', t:'盲目模仿别人，连自己原来的本领也丢了。'},
+        {h:'井底之蛙', t:'井底的青蛙只看见井口那么大的天。比喻见识短浅。'},
+        {h:'自相矛盾', t:'说话做事前后抵触、不能自圆其说。'}
+      ],
+      tip:'做题时先想成语的“故事”，再对照选项，比死记意思更靠谱。'},
+    {id:'kb-3', tag:'名言', title:'日积月累：改过与立志', lead:'这些名言告诉我们怎样对待错误、怎样向善。',
+      items:[
+        {h:'见善则迁，有过则改。', t:'——《周易》。见到美好的品行就努力学习，有了过错就改正。'},
+        {h:'过而不改，是谓过矣。', t:'——《论语》。有了过错却不改正，这才是真正的过错。'},
+        {h:'人谁无过？过而能改，善莫大焉。', t:'——《左传》。谁能不犯错呢？犯了错能改，没有比这更好的事了。'},
+        {h:'改过不吝，从善如流。', t:'——苏轼。改正错误不吝惜，听从好的意见像流水一样自然。'},
+        {h:'不入虎穴，焉得虎子。', t:'——不进老虎洞，怎么能捉到小老虎？比喻不冒险、不亲身实践，就难以取得成功。'},
+        {h:'近朱者赤，近墨者黑。', t:'——靠近朱砂容易变红，靠近墨容易变黑。比喻环境对人的影响很大。'}
+      ],
+      tip:'记名言先记“出处 + 意思”两个钩子：出处帮你选对，意思帮你用对。'},
+    {id:'kb-4', tag:'文化', title:'文化常识速记表', lead:'文化常识题不难，难在记混。把它们串成一句口诀就好记了。',
+      items:[
+        {h:'文房四宝', t:'笔、墨、纸、砚。'},
+        {h:'雅人四好', t:'琴、棋、书、画。'},
+        {h:'花中君子', t:'梅、兰、竹、菊。'},
+        {h:'中医四诊', t:'望、闻、问、切。'},
+        {h:'四大发明', t:'造纸术、印刷术、指南针、火药。'},
+        {h:'传统节日', t:'春节（正月初一，放爆竹、换桃符）；清明（踏青、扫墓）；端午（吃粽子、赛龙舟）；中秋（赏月、吃月饼）；重阳（登高、插茱萸）。'}
+      ],
+      tip:'口诀：“笔墨纸砚四件宝，琴棋书画雅人好；梅兰竹菊四君子，望闻问切把病找。”'}
+  ]
+};
+var KP_MAP = {};
+UNITS.forEach(function(u){ (KNOWLEDGE[u.id] || []).forEach(function(kp){ kp.unit = u.id; KP_MAP[kp.id] = kp; }); });
+
+/* 每道题对应的知识点 + 错因讲解（答错时显示） */
+var QUIZ_EXTRA = {
+  u1q1:{kp:'k1-1', trap:'容易把《绝句》记成苏轼或曾几写的；《绝句》的作者是唐代的杜甫。'},
+  u1q2:{kp:'k1-1', trap:'后两句最容易颠倒：先写“泥融飞燕子”，再写“沙暖睡鸳鸯”，一句一景。'},
+  u1q3:{kp:'k1-1', trap:'题画诗容易和《三衢道中》混；“春江水暖鸭先知”出自苏轼的《惠崇春江晚景》。'},
+  u1q4:{kp:'k1-1', trap:'拿今义“退却”去套就会错，文言里的“却”在这里是“再、又”。'},
+  u1q5:{kp:'k1-2', trap:'“剪刀似的尾巴”是打比方，别和羽毛、翅膀的描写弄混。'},
+  u1q6:{kp:'k1-3', trap:'荷叶是“碧绿的大圆盘”；小船、雪白的衣裳都不是写荷叶的。'},
+  u1q7:{kp:'k1-3', trap:'“仿佛”说明这是看入迷后的想象，不是真的变成了荷花，也不是做梦。'},
+  u1q8:{kp:'k1-4', trap:'“花大姐”是瓢虫的俗称，不是蜻蜓，也不是蚂蚱。'},
+  u1q9:{kp:'k1-4', trap:'课文原话是“凡是有复眼的昆虫，视觉都很灵敏”，别以为复眼只是长得特别。'},
+  u1q10:{kp:'k1-1', trap:'这首词写江南春色，作者是白居易，别和杜甫、苏轼弄混。'},
+
+  u2q1:{kp:'k2-1', trap:'“释”不是“解释”“释放”；在文言里它是“放下”的意思。'},
+  u2q2:{kp:'k2-1', trap:'寓言的道理要落在“侥幸心理、不劳而获”上，别只停留在“兔子跑得快”。'},
+  u2q3:{kp:'k2-1', trap:'原文说“兔不可复得”，农夫再也没有等到兔子，还被人笑话。'},
+  u2q4:{kp:'k2-2', trap:'狼靠的是“装成狗、使劲摇尾巴”骗人，不是送礼，也不是装农夫。'},
+  u2q5:{kp:'k2-2', trap:'关键细节是“硬尾巴”——狗的尾巴是软的，这是老山羊识破狼的证据。'},
+  u2q6:{kp:'k2-2', trap:'寓意要落在“本性难改、别被花言巧语迷惑”，不是遇到危险要呼救。'},
+  u2q7:{kp:'k2-3', trap:'鹿起初欣赏鹿角、抱怨鹿腿；后来救命的恰恰是腿，别记反了。'},
+  u2q8:{kp:'k2-3', trap:'救命的正是“难看”的腿，美丽的角反而被树枝挂住，差点让它送命。'},
+  u2q9:{kp:'k2-4', trap:'干涸、长满青苔的是贪图安逸的池子；河流一直长流不断。'},
+  u2q10:{kp:'k2-5', trap:'邯郸学步不是说“向别人学习一定失败”，而是盲目模仿会丢掉自己原有的本领。'},
+
+  u3q1:{kp:'k3-1', trap:'开头一句就是全文的中心句：海底是个景色奇异、物产丰富的世界。'},
+  u3q2:{kp:'k3-3', trap:'课文写的是缸里的小虾的样子和习性，不是写吃虾，也不是写渔民捕虾。'},
+  u3q3:{kp:'k3-1', trap:'海参靠肌肉伸缩爬行，速度很慢（每小时四米），不是靠鳍划水。'},
+  u3q4:{kp:'k3-1', trap:'方向别记反：是向前方喷水，借助反推力迅速后退。'},
+  u3q5:{kp:'k3-2', trap:'法布尔是法国昆虫学家，他的名著是《昆虫记》。'},
+  u3q6:{kp:'k3-2', trap:'课文开头就点明实验目的：验证石蜂不是靠记忆力辨认方向。'},
+  u3q7:{kp:'k3-2', trap:'顺序不能乱：装进纸袋→带到四公里外→做白色记号→打开纸袋放飞。'},
+  u3q8:{kp:'k3-2', trap:'将近两点放飞，两点四十分飞回，大约用了三刻钟（45 分钟）。'},
+  u3q9:{kp:'k3-2', trap:'二十只左右的石蜂中“至少有十五只”飞回，关键字是“至少十五只”。'},
+  u3q10:{kp:'k3-4', trap:'“大概”表示作者的推测，删掉就变成肯定的说法，体现不出用词的准确严谨。'},
+
+  u4q1:{kp:'k4-1', trap:'“元日”是农历正月初一，也就是春节，不是清明或重阳。'},
+  u4q2:{kp:'k4-1', trap:'顺序是“先景后情再问路”：雨纷纷→欲断魂→借问→遥指。'},
+  u4q3:{kp:'k4-1', trap:'重阳节的习俗是登高、插茱萸，别和端午、中秋混在一起。'},
+  u4q4:{kp:'k4-1', trap:'王维写这首诗时只有十七岁，独自在长安，所以格外思念家乡的兄弟。'},
+  u4q5:{kp:'k4-2', trap:'蔡伦是“改进”造纸术，不是最早发明纸；他是东汉人。'},
+  u4q6:{kp:'k4-3', trap:'赵州桥是隋朝的石匠李春设计建造的，不是唐朝李冰，也不是鲁班。'},
+  u4q7:{kp:'k4-3', trap:'这是过渡句，“不但……而且……”前面写坚固，后面写美观。'},
+  u4q8:{kp:'k4-4', trap:'《清明上河图》的作者是北宋画家张择端，画的是都城汴京的街市。'},
+  u4q9:{kp:'k4-5', trap:'文房四宝是笔墨纸砚；“琴棋书画”是雅人四好，别张冠李戴。'},
+  u4q10:{kp:'k4-5', trap:'中医讲“望闻问切”，其中“闻”是听声音，“问”是问症状。'},
+
+  u5q1:{kp:'k5-1', trap:'漏刮的原因是胡萝卜先生近视，又匆匆忙忙，不是故意留的。'},
+  u5q2:{kp:'k5-1', trap:'关键在“果酱”：胡子沾到了甜甜的果酱，果酱成了营养品。'},
+  u5q3:{kp:'k5-1', trap:'男孩剪下胡子是当风筝线，不是跳绳，也不是捆书。'},
+  u5q4:{kp:'k5-1', trap:'鸟太太剪下一段胡子当晾衣绳，用来晾小鸟的尿布。'},
+  u5q5:{kp:'k5-1', trap:'白菜小姐用胡子系住眼镜、防止滑落，不是系蝴蝶结，也不是做围巾。'},
+  u5q6:{kp:'k5-1', trap:'态度前后对比要记牢：开头是“发愁”，最后是“太棒了”。'},
+  u5q7:{kp:'k5-1', trap:'故事的道理要抓住“让人烦恼的东西有时也能变成帮助别人的宝贝”。'},
+  u5q8:{kp:'k5-2', trap:'起因是不想吃饭、想在外面痛痛快快地玩，不是想长高或给小鸟安家。'},
+  u5q9:{kp:'k5-2', trap:'树上长出的是各种形状的鸟窝，不是甜甜的果子，也不是会唱歌的叶子。'},
+  u5q10:{kp:'k5-2', trap:'来的都是小兔、小刺猬、小松鼠这样的小伙伴，不是狮子、老虎、大象。'},
+
+  u6q1:{kp:'k6-1', trap:'三首小诗的题目是《溪边》《江上》《林中》，别自己按内容起名字。'},
+  u6q2:{kp:'k6-1', trap:'先写溪水静得像镜子、绿玉带，再写人影被染绿，最后定格在钓竿上的红蜻蜓。'},
+  u6q3:{kp:'k6-1', trap:'不是涂了绿颜料，也不是穿了绿衣服，而是碧绿的溪水映绿了人影。'},
+  u6q4:{kp:'k6-2', trap:'冰心原名谢婉莹；叶圣陶写的是《荷花》，别混在一起。'},
+  u6q5:{kp:'k6-2', trap:'做肥皂水只是一笔带过，课文重点写的是吹肥皂泡和看肥皂泡。'},
+  u6q6:{kp:'k6-2', trap:'课文结尾是“快乐、骄傲与希望”，三个词要记全，别只记“快乐”。'},
+  u6q7:{kp:'k6-3', trap:'列宁先在周围的树林中找遍了，才去问小男孩，并没有立刻批评他。'},
+  u6q8:{kp:'k6-5', trap:'省略号在这里表示说话断断续续，写出男孩心虚、紧张的心情。'},
+  u6q9:{kp:'k6-3', trap:'列宁不再追问，是为了保护孩子的自尊心，不是忘了这件事。'},
+  u6q10:{kp:'k6-4', trap:'宋庆龄留下来是因为答应了小珍、要守信，不是不喜欢伯伯家。'},
+
+  u7q1:{kp:'k7-1', trap:'火烧云变化的形状是马、大狗、大狮子，不是龙、凤、麒麟。'},
+  u7q2:{kp:'k7-1', trap:'课文的颜色词很有特色：葡萄灰、茄子紫、半紫半黄等，要记住。'},
+  u7q3:{kp:'k7-1', trap:'课文按“上来了—变化着—下去了”的顺序写，三步要记全。'},
+  u7q4:{kp:'k7-1', trap:'《火烧云》的作者是萧红，节选自《呼兰河传》。'},
+  u7q5:{kp:'k7-2', trap:'《暴风雨来临之前》的作者是峻青，不是萧红，也不是法布尔。'},
+  u7q6:{kp:'k7-2', trap:'课文是按时间顺序写暴风雨来临前景物的变化。'},
+  u7q7:{kp:'k7-2', trap:'起风前是空气沉闷、万物不安、一片寂静，不是阳光明媚或大雪纷飞。'},
+  u7q8:{kp:'k7-2', trap:'课文原句是“新鲜的微风像是最初的报信者”。'},
+  u7q9:{kp:'k7-2', trap:'结尾是“轰隆隆的雷声”宣告暴风雨来了，不是雨点，也不是彩虹。'},
+  u7q10:{kp:'k7-3', trap:'课文先写天空的珍藏，再写大地的珍藏，两部分要记清。'},
+
+  u8q1:{kp:'k8-1', trap:'顾客一共来了四次，每一次都换了主意，别只记得第一次。'},
+  u8q2:{kp:'k8-1', trap:'“还没开始裁料”既写出裁缝性子慢，又和急性子顾客形成对比。'},
+  u8q3:{kp:'k8-1', trap:'这个故事的作者是周锐，不是秦文君，也不是严文井。'},
+  u8q4:{kp:'k8-1', trap:'道理是两个极端都不好：太急和太慢都不行，做事要不急不慢。'},
+  u8q5:{kp:'k8-2', trap:'“漏”其实指屋顶漏雨，不是怪物，也不是老虎。'},
+  u8q6:{kp:'k8-2', trap:'老虎和贼都把对方当成了可怕的“漏”，是自己吓自己。'},
+  u8q7:{kp:'k8-2', trap:'《漏》是民间故事，口耳相传，情节充满误会和巧合。'},
+  u8q8:{kp:'k8-3', trap:'枣核虽小，却勤快、聪明、勇敢，不是懒惰胆小或调皮撒谎的孩子。'},
+  u8q9:{kp:'k8-3', trap:'两件事都要记全：帮乡亲夺回牲口，惩治贪心的县官。'},
+  u8q10:{kp:'k8-4', trap:'讲故事靠的是情节、语气、表情和动作，不是背标题，也不是念得快。'},
+
+  bq1:{kp:'kb-1', trap:'“谙”是熟悉的意思，不是陌生，也不是黑暗。'},
+  bq2:{kp:'kb-1', trap:'“蓝”指一种可以制染料的蓝草，不是直接把颜色词填进去。'},
+  bq3:{kp:'kb-2', trap:'画蛇添足是“做多余的事反而弄糟”；胸有成竹、画龙点睛意思都不同。'},
+  bq4:{kp:'kb-2', trap:'刻舟求剑讽刺死守老办法、不知变通，不是夸人认真做记号。'},
+  bq5:{kp:'kb-3', trap:'“见善则迁，有过则改”出自《周易》，不是《论语》。'},
+  bq6:{kp:'kb-1', trap:'出自韦应物的《滁州西涧》，后两句是“春潮带雨晚来急，野渡无人舟自横”。'},
+  bq7:{kp:'kb-3', trap:'“焉”是“怎么”的意思：不进老虎洞，怎么能捉到小老虎呢？'},
+  bq8:{kp:'kb-3', trap:'这句话讲的是环境对人的影响，不是讲颜色好不好看。'},
+  bq9:{kp:'kb-1', trap:'《大林寺桃花》的作者是白居易，和《忆江南》是同一位作者。'},
+  bq10:{kp:'kb-4', trap:'中医四诊是望、闻、问、切；视、触、叩、听是西医的检查方法。'}
+};
+QUESTIONS.forEach(function(q){
+  var e = QUIZ_EXTRA[q.id];
+  if(e){ q.kp = e.kp; q.trap = e.trap; }
+});
+
+var RANKS = [
+  {min:0, name:'识字小书童'},
+  {min:250, name:'阅读小秀才'},
+  {min:600, name:'诗词小举人'},
+  {min:950, name:'语文小状元'}
+];
+var LS_KEY = 'yw3x_island_v1';
+var MAX_SCORE = 10 * 115;
+
+/* ============================================================
+   状态
+   ============================================================ */
+function defaultState(){
+  return {v:1, sound:true, units:{}, wrong:[], wrongLog:{}, streak:{last:'', count:0, best:0}};
+}
+var state = loadState();
+var view = 'home';
+var session = null;
+var lastResult = null;
+var learnUnit = null;
+
+function loadState(){
+  var base = defaultState();
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return base;
+    var s = JSON.parse(raw);
+    if(!s || typeof s !== 'object') return base;
+    if(s.units && typeof s.units === 'object') base.units = s.units;
+    if(Array.isArray(s.wrong)) base.wrong = s.wrong.filter(function(id){ return !!BANK[id]; });
+    if(s.wrongLog && typeof s.wrongLog === 'object' && !Array.isArray(s.wrongLog)) base.wrongLog = s.wrongLog;
+    if(s.streak && typeof s.streak === 'object'){
+      base.streak.last = typeof s.streak.last === 'string' ? s.streak.last : '';
+      base.streak.count = Number(s.streak.count) || 0;
+      base.streak.best = Number(s.streak.best) || 0;
+    }
+    base.sound = s.sound !== false;
+  }catch(e){ return base; }
+  return base;
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+function getStat(id){
+  var s = state.units[id];
+  if(!s || typeof s !== 'object') return {bestScore:0, bestStars:0, bestCorrect:0, plays:0};
+  return {
+    bestScore: Number(s.bestScore) || 0,
+    bestStars: Math.max(0, Math.min(3, Number(s.bestStars) || 0)),
+    bestCorrect: Number(s.bestCorrect) || 0,
+    plays: Number(s.plays) || 0
+  };
+}
+function setStat(id, stat){ state.units[id] = stat; }
+
+function getTotals(){
+  var t = {stars:0, score:0, completed:0, mastered:0, wrongCount:state.wrong.length, streak:state.streak};
+  UNITS.forEach(function(u){
+    var st = getStat(u.id);
+    t.stars += st.bestStars;
+    t.score += st.bestScore;
+    if(st.bestStars >= 1) t.completed++;
+    if(st.bestStars === 3) t.mastered++;
+  });
+  return t;
+}
+function getRank(score){
+  var idx = 0;
+  for(var i=0;i<RANKS.length;i++){ if(score >= RANKS[i].min) idx = i; }
+  var cur = RANKS[idx], nxt = RANKS[idx+1];
+  if(!nxt) return {name:cur.name, pct:100, note:'满分 ' + MAX_SCORE + '，你已经站上山顶啦！'};
+  var span = nxt.min - cur.min;
+  var got = Math.max(0, Math.min(span, score - cur.min));
+  return {name:cur.name, pct: Math.round(got / span * 100), note:'再得 ' + (nxt.min - score) + ' 分，就能升为「' + nxt.name + '」'};
+}
+function getNextUnit(){
+  var t = getTotals();
+  var u = null;
+  for(var i=0;i<UNITS.length;i++){ if(getStat(UNITS[i].id).bestStars === 0){ u = UNITS[i]; break; } }
+  if(!u){ for(var j=0;j<UNITS.length;j++){ if(getStat(UNITS[j].id).bestStars < 3){ u = UNITS[j]; break; } } }
+  if(!u) u = UNITS[0];
+  return u;
+}
+function unitLabel(u){
+  return u.id === 'bonus' ? '积累宝库' : ('第' + u.no + '关 · ' + u.name);
+}
+function shortUnitLabel(u){
+  return u.id === 'bonus' ? '积累宝库' : ('第' + u.no + '关 ' + u.name);
+}
+
+/* ============================================================
+   音频
+   ============================================================ */
+var actx = null;
+function initAudio(){
+  if(!actx){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) actx = new AC();
+    }catch(e){ actx = null; }
+  }
+  if(actx && actx.state === 'suspended'){ try{ actx.resume(); }catch(e){} }
+}
+function tone(freq, start, dur, type, vol){
+  if(!state.sound || !actx) return;
+  try{
+    var t0 = actx.currentTime + start;
+    var o = actx.createOscillator();
+    var g = actx.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.06, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }catch(e){}
+}
+function sfx(name){
+  if(name === 'correct'){ tone(660, 0, 0.12, 'sine', 0.07); tone(880, 0.09, 0.18, 'sine', 0.07); }
+  else if(name === 'wrong'){ tone(233, 0, 0.18, 'triangle', 0.06); tone(175, 0.15, 0.24, 'triangle', 0.05); }
+  else if(name === 'click'){ tone(520, 0, 0.05, 'sine', 0.035); }
+  else if(name === 'win'){
+    [523, 659, 784, 1047].forEach(function(f, i){ tone(f, i * 0.11, 0.24, 'sine', 0.07); });
+    tone(1319, 0.46, 0.34, 'sine', 0.05);
+  }
+  else if(name === 'pop'){ tone(392, 0, 0.09, 'sine', 0.05); tone(330, 0.08, 0.14, 'sine', 0.045); }
+}
+
+/* ============================================================
+   小工具
+   ============================================================ */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function dateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStr(){ return dateStr(new Date()); }
+function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+function touchStreak(){
+  var t = todayStr();
+  if(state.streak.last === t) return;
+  if(state.streak.last === yesterdayStr()) state.streak.count = (Number(state.streak.count) || 0) + 1;
+  else state.streak.count = 1;
+  state.streak.best = Math.max(Number(state.streak.best) || 0, state.streak.count);
+  state.streak.last = t;
+}
+function starSVG(on){
+  return '<svg class="star' + (on ? ' on' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>';
+}
+function starSVGIcon(){
+  return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>';
+}
+function flameSVGIcon(){
+  return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame"></use></svg>';
+}
+var MASCOT_SVG = '<svg class="mascot" viewBox="0 0 120 120" role="img" aria-label="小墨点墨墨">' +
+  '<path d="M60 8C60 8 24 52 24 77a36 36 0 0 0 72 0C96 52 60 8 60 8Z" fill="#2E3D62"/>' +
+  '<path d="M50 30c-6 9-12 20-14 30" fill="none" stroke="#4B5F8F" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+  '<ellipse cx="45" cy="70" rx="5" ry="9" transform="rotate(20 45 70)" fill="#FFFFFF" opacity=".16"/>' +
+  '<ellipse cx="36" cy="88" rx="6" ry="4" fill="#F08A76" opacity=".9"/>' +
+  '<ellipse cx="84" cy="88" rx="6" ry="4" fill="#F08A76" opacity=".9"/>' +
+  '<g class="m-eye"><circle cx="46" cy="76" r="9.5" fill="#FFF9EC"/><circle cx="48" cy="77" r="4.6" fill="#1E2A44"/><circle cx="49.6" cy="75.2" r="1.5" fill="#FFF9EC"/></g>' +
+  '<g class="m-eye"><circle cx="74" cy="76" r="9.5" fill="#FFF9EC"/><circle cx="76" cy="77" r="4.6" fill="#1E2A44"/><circle cx="77.6" cy="75.2" r="1.5" fill="#FFF9EC"/></g>' +
+  '<path d="M54 90q6 6 12 0" fill="none" stroke="#FFF3DD" stroke-width="2.6" stroke-linecap="round"/>' +
+  '<path d="M26 98q34 17 68 0l0 7q-34 17-68 0z" fill="#D24C34"/>' +
+  '<path d="M86 101l10 5-4 7-9-6z" fill="#A93A25"/>' +
+  '</svg>';
+
+/* ============================================================
+   首页
+   ============================================================ */
+function homeHTML(){
+  var t = getTotals();
+  var next = getNextUnit();
+  var rk = getRank(t.score);
+  var allMastered = t.mastered === UNITS.length;
+  var kpCount = 0;
+  UNITS.forEach(function(u){ kpCount += (KNOWLEDGE[u.id] || []).length; });
+  var bubble = t.completed === 0
+    ? '你好！我是墨墨。每天闯一关，10 分钟就够啦！'
+    : (allMastered ? '九站全部满星！你就是语文小状元！' : '下一站：' + unitLabel(next) + '。准备好了就出发吧！');
+  var cta;
+  if(allMastered) cta = '再玩一次 · ' + (next.id === 'bonus' ? '积累宝库' : '第' + next.no + '关');
+  else cta = (t.completed === 0 ? '开始闯关' : '继续闯关') + ' · ' + (next.id === 'bonus' ? '积累宝库' : '第' + next.no + '关');
+
+  var cards = UNITS.map(function(u){
+    var st = getStat(u.id);
+    var isNext = next && next.id === u.id && !allMastered;
+    var stars = '';
+    for(var i=0;i<3;i++){ stars += starSVG(i < st.bestStars); }
+    var status = st.bestStars > 0
+      ? '已通关 · 最好成绩 ' + st.bestScore + ' 分'
+      : '未闯关 · 10 题';
+    return '<div class="unit-item" style="--accent:' + u.accent + ';--soft:' + u.soft + '">' +
+      '<button type="button" class="unit-card' + (u.id === 'bonus' ? ' bonus' : '') + '" data-act="start-unit" data-id="' + u.id + '" style="--accent:' + u.accent + ';--soft:' + u.soft + '" aria-label="' + esc(unitLabel(u)) + '，' + (st.bestStars > 0 ? '已通关，' + st.bestStars + '颗星' : '未闯关') + '">' +
+        '<span class="unit-top">' +
+          '<span class="medal">' + (u.id === 'bonus' ? '＋' : pad2(u.no)) + (st.bestStars > 0 ? '<span class="seal" aria-hidden="true">' + u.stamp + '</span>' : '') + '</span>' +
+          '<span class="unit-text">' +
+            '<span class="u-title">' + esc(u.name) + (isNext ? '<span class="rec">推荐</span>' : '') + '</span>' +
+            '<span class="u-lessons">' + esc(u.lessons) + '</span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="unit-bottom">' +
+          '<span class="stars" aria-hidden="true">' + stars + '</span>' +
+          '<span class="unit-status">' + status + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<button type="button" class="unit-kp-btn" data-act="open-learn" data-id="' + u.id + '" aria-label="看' + esc(unitLabel(u)) + '的知识点讲解"><span class="dot" aria-hidden="true"></span>看知识点 · ' + (KNOWLEDGE[u.id] ? KNOWLEDGE[u.id].length : 0) + ' 张卡片</button>' +
+    '</div>';
+  }).join('');
+
+  return '' +
+  '<header class="topbar">' +
+    '<div class="brand">' +
+      '<div class="logo" aria-hidden="true">语</div>' +
+      '<div><div class="brand-name">语文闯关岛</div><div class="brand-sub">三年级下册 · 统编版</div></div>' +
+    '</div>' +
+    '<div class="top-stats">' +
+      '<span class="pill flame" title="连续闯关天数">' + flameSVGIcon() + '连续 <b>' + t.streak.count + '</b> 天</span>' +
+      '<span class="pill star-pill" title="收集到的星星">' + starSVGIcon() + '<b>' + t.stars + '</b> / ' + (UNITS.length * 3) + '</span>' +
+      '<button type="button" class="pill btn-pill" data-act="toggle-sound" aria-label="切换声音">声音：' + (state.sound ? '开' : '关') + '</button>' +
+    '</div>' +
+  '</header>' +
+  '<section class="hero">' +
+    '<div class="hero-art">' + MASCOT_SVG + '</div>' +
+    '<div class="hero-main">' +
+      '<div class="speech"><span class="speech-name">墨墨</span>' + esc(bubble) + '</div>' +
+      '<h1 class="hero-title">每天 10 分钟，闯一关！</h1>' +
+      '<p class="hero-sub">每关 10 道题，答对越多星星越多。答错不扣分：墨墨会告诉你错在哪，再送你一张知识点卡片。先到“知识点讲堂”读一读，闯关更轻松。</p>' +
+      '<div class="hero-actions">' +
+        '<button type="button" class="btn primary big" data-act="start-unit" data-id="' + next.id + '">' + esc(cta) + ' →</button>' +
+        '<button type="button" class="btn ghost" data-act="open-learn">知识点讲堂（' + kpCount + '）</button>' +
+        '<button type="button" class="btn ghost" data-act="open-review"' + (t.wrongCount === 0 ? ' disabled' : '') + '>错题小本本（' + t.wrongCount + '）</button>' +
+      '</div>' +
+      '<div class="rank-row">' +
+        '<div class="rank-badge">' + rk.name + '</div>' +
+        '<div class="rank-bar-wrap">' +
+          '<div class="rank-bar"><span style="width:' + rk.pct + '%"></span></div>' +
+          '<div class="rank-note">' + esc(rk.note) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>' +
+  '<section class="map">' +
+    '<div class="section-head"><h2>闯关地图</h2><span>9 站 · 共 90 题</span></div>' +
+    '<div class="unit-grid">' + cards + '</div>' +
+  '</section>' +
+  '<footer class="foot">' +
+    '<button type="button" class="link-btn" data-act="parent">家长看板</button>' +
+    '<span class="foot-note">内容按 2026 春季启用的统编版（新教材）三年级下册整理 · 每天 10–15 分钟 · 进度只保存在本机</span>' +
+  '</footer>';
+}
+
+/* ============================================================
+   题目运行时
+   ============================================================ */
+function buildRuntime(base){
+  var q = {id:base.id, unit:base.unit, type:base.type, q:base.q, exp:base.exp, poem:!!base.poem, kp:base.kp, trap:base.trap};
+  if(base.type === 'choice'){
+    var order = shuffle(base.opts.map(function(_, i){ return i; }));
+    q.opts = order.map(function(i){ return base.opts[i]; });
+    q.ans = order.indexOf(base.ans);
+    q.answerText = base.opts[base.ans];
+  } else if(base.type === 'judge'){
+    q.opts = ['对', '错'];
+    q.ans = base.ans ? 0 : 1;
+    q.answerText = base.ans ? '对' : '错';
+  } else {
+    q.lines = base.lines.slice();
+    var pool = shuffle(base.lines.map(function(_, i){ return i; }));
+    var sorted = true;
+    for(var k=0;k<pool.length;k++){ if(pool[k] !== k){ sorted = false; break; } }
+    if(sorted) pool.push(pool.shift());
+    q.pool = pool;
+    q.answerText = base.lines.join(' / ');
+  }
+  return q;
+}
+function staticAnswer(base){
+  if(base.type === 'choice') return base.opts[base.ans];
+  if(base.type === 'judge') return base.ans ? '对' : '错';
+  return base.lines.join(' / ');
+}
+function makeSession(opts){
+  return {
+    mode: opts.mode,
+    unitId: opts.unitId || null,
+    title: opts.title,
+    queue: opts.queue,
+    idx: 0, correct: 0, wrong: [], score: 0, combo: 0, maxCombo: 0,
+    locked: false, chosen: null, picked: [], lastOk: null, lastPts: 0, lastBonus: false, finished: false
+  };
+}
+function startUnit(unitId){
+  var u = UNIT_MAP[unitId];
+  if(!u) return;
+  var base = QUESTIONS.filter(function(q){ return q.unit === unitId; });
+  var arr = shuffle(base);
+  session = makeSession({mode:'level', unitId:unitId, title:unitLabel(u), queue: arr.map(buildRuntime)});
+  lastResult = null;
+  view = 'quiz';
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function startReview(ids, title){
+  var list = [];
+  (ids || []).forEach(function(id){ if(BANK[id]) list.push(id); });
+  if(!list.length){ view = 'review'; render(); return; }
+  session = makeSession({mode:'review', unitId:null, title:title || '错题小本本', queue: list.map(function(id){ return buildRuntime(BANK[id]); })});
+  lastResult = null;
+  view = 'quiz';
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function removeWrong(id){
+  state.wrong = state.wrong.filter(function(x){ return x !== id; });
+  if(state.wrongLog && state.wrongLog[id]) delete state.wrongLog[id];
+}
+
+/* ============================================================
+   答题流程
+   ============================================================ */
+function submitAnswer(i){
+  var s = session;
+  if(!s || s.finished || s.locked) return;
+  var q = s.queue[s.idx];
+  if(i < 0 || i >= q.opts.length) return;
+  s.locked = true;
+  s.chosen = i;
+  finalize(i === q.ans);
+}
+function checkOrder(){
+  var s = session;
+  if(!s || s.finished || s.locked) return;
+  var q = s.queue[s.idx];
+  if(!q.pool || s.picked.length !== q.lines.length) return;
+  s.locked = true;
+  s.chosen = null;
+  var ok = s.picked.every(function(poolIdx, pos){ return q.pool[poolIdx] === pos; });
+  finalize(ok);
+}
+function chosenText(q, s){
+  if(q.type === 'order'){
+    return s.picked.map(function(pi){ return q.lines[q.pool[pi]]; }).join(' / ');
+  }
+  if(s.chosen === null || s.chosen === undefined) return '';
+  return q.opts[s.chosen] || '';
+}
+function finalize(ok){
+  var s = session;
+  if(!s) return;
+  var q = s.queue[s.idx];
+  s.lastOk = ok;
+  if(ok){
+    s.correct++;
+    s.combo++;
+    s.maxCombo = Math.max(s.maxCombo, s.combo);
+    var pts = 10;
+    s.lastBonus = (s.combo % 3 === 0);
+    if(s.lastBonus) pts += 5;
+    s.lastPts = pts;
+    s.score += pts;
+    if(state.wrong.indexOf(q.id) !== -1) removeWrong(q.id);
+    sfx('correct');
+  } else {
+    s.combo = 0;
+    s.lastPts = 0;
+    s.lastBonus = false;
+    if(state.wrong.indexOf(q.id) === -1) state.wrong.push(q.id);
+    if(s.wrong.indexOf(q.id) === -1) s.wrong.push(q.id);
+    if(!state.wrongLog || typeof state.wrongLog !== 'object') state.wrongLog = {};
+    var prevLog = state.wrongLog[q.id];
+    state.wrongLog[q.id] = {
+      pick: chosenText(q, s),
+      n: ((prevLog && Number(prevLog.n)) || 0) + 1,
+      t: Date.now()
+    };
+    sfx('wrong');
+  }
+  saveState();
+  renderQuiz(true);
+}
+function nextQuestion(){
+  var s = session;
+  if(!s || s.finished) return;
+  if(s.idx < s.queue.length - 1){
+    s.idx++;
+    s.locked = false; s.chosen = null; s.picked = [];
+    s.lastOk = null; s.lastPts = 0; s.lastBonus = false;
+    renderQuiz();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  } else {
+    finishSession();
+  }
+}
+function finishSession(){
+  var s = session;
+  if(!s || s.finished) return;
+  s.finished = true;
+  if(s.mode === 'level'){
+    var total = s.queue.length;
+    var acc = total ? s.correct / total : 0;
+    var stars = acc >= 0.9 ? 3 : (acc >= 0.7 ? 2 : (acc >= 0.5 ? 1 : 0));
+    var st = getStat(s.unitId);
+    var prevBest = st.bestScore;
+    st.plays = (st.plays || 0) + 1;
+    st.bestScore = Math.max(st.bestScore, s.score);
+    st.bestCorrect = Math.max(st.bestCorrect, s.correct);
+    st.bestStars = Math.max(st.bestStars, stars);
+    setStat(s.unitId, st);
+    if(stars >= 1) touchStreak();
+    saveState();
+    lastResult = {
+      mode:'level', unitId:s.unitId, unit:UNIT_MAP[s.unitId],
+      correct:s.correct, total:total, score:s.score, stars:stars,
+      maxCombo:s.maxCombo, newBest:(s.score > prevBest), wrongIds:s.wrong.slice()
+    };
+    if(stars >= 1) sfx('win'); else sfx('pop');
+    view = 'result';
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  } else {
+    saveState();
+    lastResult = {mode:'review', correct:s.correct, total:s.queue.length, remaining:state.wrong.length};
+    sfx(s.correct > 0 ? 'win' : 'pop');
+    view = 'result';
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+}
+
+/* ============================================================
+   答题页
+   ============================================================ */
+function orderHTML(q, s){
+  var locked = s.locked;
+  var picked = s.picked;
+  var total = q.lines.length;
+  var slots = '';
+  for(var pos=0; pos<total; pos++){
+    var has = picked[pos] !== undefined;
+    var lineIdx = has ? q.pool[picked[pos]] : -1;
+    var lineText = has ? q.lines[lineIdx] : '';
+    var cls = 'slot';
+    if(has) cls += ' filled';
+    var no = pos + 1;
+    if(locked && has){
+      var right = lineIdx === pos;
+      cls += right ? ' ok' : ' bad';
+      no = right ? '✓' : '✗';
+    }
+    slots += '<button type="button" class="' + cls + '" data-act="unpick" data-i="' + pos + '"' + (locked || !has ? ' disabled' : '') + ' aria-label="第' + (pos + 1) + '句' + (has ? '：' + esc(lineText) + '，点击取回' : '，空') + '">' +
+      '<span class="slot-no">' + no + '</span><span class="slot-txt">' + (has ? esc(lineText) : '点下面的句子，放到这里') + '</span></button>';
+  }
+  var poolHTML = '';
+  for(var i=0; i<q.pool.length; i++){
+    if(picked.indexOf(i) !== -1) continue;
+    poolHTML += '<button type="button" class="pool-item" data-act="pick" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' + esc(q.lines[q.pool[i]]) + '</button>';
+  }
+  if(!poolHTML) poolHTML = '<p class="pool-empty">句子都放好啦，点“检查顺序”看看排得对不对。</p>';
+  var canCheck = !locked && picked.length === total;
+  return '<div class="order-area' + (q.poem ? '' : ' sans') + '">' +
+    '<p class="order-label">你的顺序</p>' +
+    '<div class="order-slots">' + slots + '</div>' +
+    '<p class="order-label">打乱的句子' + (locked ? '' : '（点一下就放上去）') + '</p>' +
+    '<div class="order-pool">' + poolHTML + '</div>' +
+    (!locked ? '<div class="order-actions">' +
+      '<button type="button" class="btn ghost sm" data-act="order-clear"' + (picked.length === 0 ? ' disabled' : '') + '>清空</button>' +
+      '<button type="button" class="btn primary sm" data-act="order-check"' + (canCheck ? '' : ' disabled') + '>检查顺序</button>' +
+    '</div>' : '') +
+  '</div>';
+}
+function choicesHTML(q, s){
+  var items = '';
+  for(var i=0; i<q.opts.length; i++){
+    var cls = 'opt';
+    var disabled = s.locked ? ' disabled' : '';
+    if(s.locked){
+      if(i === q.ans) cls += ' is-correct';
+      else if(i === s.chosen) cls += ' is-wrong';
+      else cls += ' dim';
+    }
+    var key = q.type === 'judge' ? (i === 0 ? '√' : '×') : String.fromCharCode(65 + i);
+    items += '<button type="button" class="' + cls + '" data-act="answer" data-i="' + i + '"' + disabled + '>' +
+      '<span class="opt-key" aria-hidden="true">' + key + '</span><span class="opt-txt">' + esc(q.opts[i]) + '</span></button>';
+  }
+  return '<div class="opts">' + items + '</div>';
+}
+function kpTagHTML(kp){
+  return '<span class="kp-tag" data-tag="' + esc(kp.tag) + '">' + esc(kp.tag) + '</span>';
+}
+function kpItemsHTML(kp){
+  var lis = (kp.items || []).map(function(it){
+    return '<li>' + (it.h ? '<b>' + esc(it.h) + '</b>：' : '') + esc(it.t) + '</li>';
+  }).join('');
+  return '<ul class="kp-points">' + lis + '</ul>' +
+    (kp.tip ? '<div class="kp-tip"><b>记忆小妙招</b>' + esc(kp.tip) + '</div>' : '');
+}
+function kpChipHTML(kpId){
+  var kp = KP_MAP[kpId];
+  if(!kp) return '';
+  return '<button type="button" class="kp-chip" data-act="open-kp" data-kp="' + esc(kpId) + '" aria-label="看知识点讲解：' + esc(kp.title) + '">' +
+    '<span class="kp-chip-tag">知识点</span><span class="kp-chip-t">' + esc(kp.title) + '</span><span class="kp-chip-arr" aria-hidden="true">›</span>' +
+  '</button>';
+}
+function explainHTML(base, pick){
+  var kp = KP_MAP[base.kp];
+  var h = '<div class="wb-row"><span class="wb-label">正确答案</span><span class="ans">' + esc(staticAnswer(base)) + '</span></div>';
+  if(pick) h += '<div class="wb-row"><span class="wb-label pick">你的答案</span><span class="pick-txt">' + esc(pick) + '</span></div>';
+  if(base.trap) h += '<div class="wb-block trap"><div class="wb-h">错因讲解</div><p>' + esc(base.trap) + '</p></div>';
+  h += '<div class="wb-block"><div class="wb-h">详细解析</div><p>' + esc(base.exp) + '</p></div>';
+  if(kp) h += kpChipHTML(base.kp);
+  return h;
+}
+function feedbackHTML(q, s, total){
+  if(!s.locked) return '';
+  var ok = s.lastOk;
+  var badge = ok ? '✓' : '✗';
+  var title;
+  if(ok){ title = s.mode === 'review' ? '订正成功！' : (s.lastBonus ? '答对啦！连对 ' + s.combo + ' 题！' : '答对啦！'); }
+  else { title = '差一点点，看看错在哪～'; }
+  var pts = ok ? (s.mode === 'review' ? '已从小本本划掉' : '+' + s.lastPts + ' 分') : '+0 分';
+  var isLast = s.idx === total - 1;
+  var mine = ok ? '' : chosenText(q, s);
+  return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" aria-live="polite">' +
+    '<div class="fb-head"><span class="fb-badge" aria-hidden="true">' + badge + '</span><strong>' + title + '</strong>' +
+      (ok && s.lastBonus && s.mode === 'level' ? '<span class="fb-bonus">连对奖励 +5</span>' : '') +
+      '<span class="fb-pts">' + pts + '</span></div>' +
+    (!ok ? '<div class="fb-answer">正确答案：<b>' + esc(q.answerText) + '</b></div>' : '') +
+    (!ok && mine ? '<div class="fb-mine">你的答案：<span>' + esc(mine) + '</span></div>' : '') +
+    (!ok && q.trap ? '<div class="fb-trap"><span>错在哪</span>' + esc(q.trap) + '</div>' : '') +
+    '<p class="fb-exp"><span>解析</span>' + esc(q.exp) + '</p>' +
+    kpChipHTML(q.kp) +
+    '<button type="button" class="btn primary fb-next" data-act="next">' + (isLast ? '看看成绩' : '下一题') + ' →</button>' +
+  '</div>';
+}
+function quizHTML(){
+  var s = session;
+  var total = s.queue.length;
+  var q = s.queue[s.idx];
+  var typeLabel = q.type === 'order' ? '排一排' : (q.type === 'judge' ? '判一判' : '选一选');
+  var pct = Math.round(((s.idx + (s.locked ? 1 : 0)) / total) * 100);
+  var meta = s.mode === 'level'
+    ? '<span>连对 <b>' + s.combo + '</b></span><span>得分 <b>' + s.score + '</b></span>'
+    : '<span>已订正 <b>' + s.correct + '</b></span><span>小本本还剩 <b>' + state.wrong.length + '</b> 道</span>';
+  var body = q.type === 'order' ? orderHTML(q, s) : choicesHTML(q, s);
+  return '' +
+  '<header class="quiz-top">' +
+    '<button type="button" class="back-btn" data-act="quit">← 地图</button>' +
+    '<div class="quiz-title">' + esc(s.title) + '</div>' +
+    '<button type="button" class="sound-btn" data-act="toggle-sound" aria-label="切换声音">声音：' + (state.sound ? '开' : '关') + '</button>' +
+  '</header>' +
+  '<div class="quiz-progress">' +
+    '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + (s.idx + (s.locked ? 1 : 0)) + '" aria-label="答题进度"><span style="width:' + pct + '%"></span></div>' +
+    '<div class="quiz-meta"><span>第 <b>' + (s.idx + 1) + '</b> / ' + total + ' 题</span>' + meta + '</div>' +
+  '</div>' +
+  '<main class="q-card" data-type="' + q.type + '">' +
+    '<div class="q-head"><span class="q-type">' + typeLabel + '</span><span class="q-no">QUESTION ' + pad2(s.idx + 1) + '</span></div>' +
+    '<h2 class="q-text' + (q.poem ? ' poem' : '') + '">' + esc(q.q) + '</h2>' +
+    '<div class="q-body">' + body + '</div>' +
+    feedbackHTML(q, s, total) +
+  '</main>';
+}
+
+/* ============================================================
+   结果页
+   ============================================================ */
+function launchConfetti(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.getElementById('confetti');
+  if(!box) return;
+  var colors = ['#D24C34', '#F2B33D', '#2F9D8B', '#3D6FB4', '#6D5AB8', '#B04A7A'];
+  for(var i=0;i<36;i++){
+    var el = document.createElement('i');
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random() * 0.4) + 's';
+    el.style.animationDuration = (1.6 + Math.random() * 0.8) + 's';
+    el.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    box.appendChild(el);
+  }
+  setTimeout(function(){ if(box && box.parentNode) box.parentNode.removeChild(box); }, 3000);
+}
+function resultHTML(){
+  var r = lastResult;
+  if(!r) return '';
+  if(r.mode === 'level'){
+    var u = r.unit;
+    var title, sub, note;
+    if(r.stars === 3){ title = '满星通关！太厉害了！'; sub = unitLabel(u) + ' · 三颗星全部点亮'; }
+    else if(r.stars === 2){ title = '闯关成功！'; sub = unitLabel(u) + ' · 拿到两颗星'; }
+    else if(r.stars === 1){ title = '过关啦！'; sub = unitLabel(u) + ' · 拿到一颗星'; }
+    else { title = '就差一点点，再来一次吧！'; sub = unitLabel(u); }
+    if(r.stars === 3) note = '十道题你答对了 ' + r.correct + ' 道，这一关的印章已经稳稳盖上啦！';
+    else if(r.stars === 2) note = '再答对 ' + Math.max(0, Math.ceil(r.total * 0.9) - r.correct) + ' 题，就能拿到三颗星！';
+    else if(r.stars === 1) note = '再答对 ' + Math.max(0, Math.ceil(r.total * 0.7) - r.correct) + ' 题，就能升到两颗星！';
+    else note = '答对 ' + Math.ceil(r.total * 0.5) + ' 题就能点亮印章。错题已经收进小本本，先把它们练会，再回来闯一次！';
+    var starsHTML = '';
+    for(var i=0;i<3;i++){
+      if(i < r.stars) starsHTML += '<svg class="star lit" style="animation-delay:' + (0.2 + i * 0.22) + 's" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>';
+      else starsHTML += starSVG(false);
+    }
+    var sealHTML = r.stars > 0
+      ? '<div class="seal-stamp"><span class="seal-big">' + u.stamp + '</span><span>本关印章已点亮<br><small style="font-weight:600;opacity:.85">' + esc(u.name) + '</small></span></div>'
+      : '';
+    var wrongN = r.wrongIds.length;
+    var actions = '';
+    if(wrongN > 0) actions += '<button type="button" class="btn primary" data-act="practice-wrong">立刻练错题（' + wrongN + '）→</button>';
+    actions += '<button type="button" class="btn ghost" data-act="open-learn" data-id="' + r.unitId + '">复习本关知识点</button>';
+    actions += '<button type="button" class="btn ghost" data-act="retry">再玩一次</button>';
+    actions += '<button type="button" class="btn ' + (wrongN > 0 ? 'ghost' : 'primary') + '" data-act="home">回地图</button>';
+    var wrongReview = '';
+    if(wrongN > 0){
+      var reviewItems = r.wrongIds.map(function(id){
+        var base = BANK[id];
+        if(!base) return '';
+        var uu = UNIT_MAP[base.unit];
+        var log = state.wrongLog ? state.wrongLog[id] : null;
+        return '<details class="wrong-item">' +
+          '<summary><span class="wrong-q"><span class="wrong-meta">' + esc(shortUnitLabel(uu)) + '</span>' + esc(base.q) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
+          '<div class="wrong-body">' + explainHTML(base, log && log.pick ? log.pick : '') + '</div>' +
+        '</details>';
+      }).join('');
+      wrongReview = '<section class="result-wrong">' +
+        '<h2 class="rw-title">本关错题讲解（' + wrongN + '）</h2>' +
+        '<p class="rw-sub">点开题目，看看错在哪、该怎么想。看懂了，再点上面的“立刻练错题”验收。</p>' +
+        '<div class="wrong-list">' + reviewItems + '</div>' +
+      '</section>';
+    }
+    return '<section class="result-card" aria-live="polite">' +
+      MASCOT_SVG +
+      '<h1 class="result-title">' + title + '</h1>' +
+      '<p class="result-sub">' + esc(sub) + '</p>' +
+      '<div class="big-stars" aria-label="获得 ' + r.stars + ' 颗星">' + starsHTML + '</div>' +
+      '<div class="stats-row">' +
+        '<div class="stat"><div class="num">' + r.score + '</div><div class="lab">本关得分</div></div>' +
+        '<div class="stat"><div class="num">' + r.correct + '/' + r.total + '</div><div class="lab">答对题数</div></div>' +
+        '<div class="stat"><div class="num">' + r.maxCombo + '</div><div class="lab">最高连对</div></div>' +
+      '</div>' +
+      (((r.newBest && r.score > 0) || sealHTML) ? '<div class="result-badges">' +
+        (r.newBest && r.score > 0 ? '<div class="newbest">刷新了本关最好成绩</div>' : '') +
+        sealHTML +
+      '</div>' : '') +
+      '<p class="result-note">' + esc(note) + '</p>' +
+      '<div class="result-actions">' + actions + '</div>' +
+    '</section>' + wrongReview + '<div class="confetti" id="confetti" aria-hidden="true"></div>';
+  } else {
+    var rTitle = r.remaining === 0 ? '错题全部收服！' : '订正完成！';
+    var rNote = r.remaining === 0
+      ? '小本本已经干干净净啦。休息一下，明天再来闯一关！'
+      : '答对的题已经自动从小本本里划掉。还有 ' + r.remaining + ' 道题没被收服，休息一下再来。';
+    return '<section class="result-card" aria-live="polite">' +
+      MASCOT_SVG +
+      '<h1 class="result-title">' + rTitle + '</h1>' +
+      '<p class="result-sub">错题重练</p>' +
+      '<div class="stats-row" style="grid-template-columns:repeat(3,1fr)">' +
+        '<div class="stat"><div class="num">' + r.correct + '/' + r.total + '</div><div class="lab">本次订正</div></div>' +
+        '<div class="stat"><div class="num">' + r.remaining + '</div><div class="lab">小本本还剩</div></div>' +
+        '<div class="stat"><div class="num">' + getTotals().stars + '</div><div class="lab">已收集星星</div></div>' +
+      '</div>' +
+      '<p class="result-note">' + rNote + '</p>' +
+      '<div class="result-actions">' +
+        (r.remaining > 0 ? '<button type="button" class="btn primary" data-act="review">再练剩下的（' + r.remaining + '）→</button>' : '') +
+        '<button type="button" class="btn ' + (r.remaining > 0 ? 'ghost' : 'primary') + '" data-act="home">回地图</button>' +
+      '</div>' +
+    '</section>' + (r.remaining === 0 ? '<div class="confetti" id="confetti" aria-hidden="true"></div>' : '');
+  }
+}
+
+/* ============================================================
+   错题小本本
+   ============================================================ */
+function reviewHTML(){
+  var ids = state.wrong.filter(function(id){ return !!BANK[id]; });
+  var head = '<header class="quiz-top">' +
+    '<button type="button" class="back-btn" data-act="home">← 地图</button>' +
+    '<div class="quiz-title">错题小本本</div>' +
+    '<span style="width:74px;flex:none"></span>' +
+  '</header>';
+  if(!ids.length){
+    return head + '<div class="empty-card">' + MASCOT_SVG +
+      '<h2>小本本干干净净！</h2>' +
+      '<p>答错的题会住到这里。现在一道错题也没有，真厉害！</p>' +
+      '<button type="button" class="btn primary" data-act="home">去闯关 →</button>' +
+    '</div>';
+  }
+  var items = ids.map(function(id){
+    var base = BANK[id];
+    var u = UNIT_MAP[base.unit];
+    var log = state.wrongLog ? state.wrongLog[id] : null;
+    var meta = esc(shortUnitLabel(u)) + (log && Number(log.n) > 1 ? ' · 已错 ' + Number(log.n) + ' 次' : '');
+    return '<details class="wrong-item">' +
+      '<summary><span class="wrong-q"><span class="wrong-meta">' + meta + '</span>' + esc(base.q) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
+      '<div class="wrong-body">' + explainHTML(base, log && log.pick ? log.pick : '') + '</div>' +
+    '</details>';
+  }).join('');
+  return head +
+    '<div class="review-head">' +
+      '<div><h2>有 ' + ids.length + ' 道题在等你收服</h2><p>点开每道题，墨墨会告诉你当时选了什么、错在哪、该怎么想，还能直接翻到对应的知识点卡片。看懂了就来一次重练，答对就会自动从小本本里划掉。</p></div>' +
+      '<button type="button" class="btn primary" data-act="review">开始重练（' + ids.length + '）→</button>' +
+    '</div>' +
+    '<div class="wrong-list">' + items + '</div>';
+}
+
+/* ============================================================
+   知识点讲堂
+   ============================================================ */
+function learnHTML(){
+  var u = UNIT_MAP[learnUnit] || UNIT_MAP[getNextUnit().id];
+  var cards = KNOWLEDGE[u.id] || [];
+  var tabs = UNITS.map(function(x){
+    var on = x.id === u.id;
+    return '<button type="button" class="learn-tab' + (on ? ' on' : '') + '" data-act="learn-unit" data-id="' + x.id + '"' + (on ? ' aria-current="true"' : '') + '>' + (x.id === 'bonus' ? '积累宝库' : x.no + ' ' + esc(x.name)) + '</button>';
+  }).join('');
+  var list = cards.map(function(kp, i){
+    var cnt = 0;
+    QUESTIONS.forEach(function(q){ if(q.kp === kp.id) cnt++; });
+    return '<details class="kp-card"' + (i === 0 ? ' open' : '') + '>' +
+      '<summary>' + kpTagHTML(kp) +
+        '<span class="kp-sum"><span class="kp-name">' + esc(kp.title) + '</span><span class="kp-desc">' + esc(kp.lead) + '</span></span>' +
+        '<span class="chev" aria-hidden="true">›</span>' +
+      '</summary>' +
+      '<div class="kp-body">' + kpItemsHTML(kp) +
+        (cnt ? '<div class="kp-link-note">本单元有 ' + cnt + ' 道题考到了这个知识点</div>' : '') +
+      '</div>' +
+    '</details>';
+  }).join('');
+  return '<header class="quiz-top">' +
+      '<button type="button" class="back-btn" data-act="home">← 地图</button>' +
+      '<div class="quiz-title">知识点讲堂</div>' +
+      '<span style="width:74px;flex:none" aria-hidden="true"></span>' +
+    '</header>' +
+    '<div class="learn-tabs" role="tablist" aria-label="选择关卡">' + tabs + '</div>' +
+    '<div class="learn-banner" style="--accent:' + u.accent + ';--soft:' + u.soft + '">' +
+      '<span class="learn-badge">' + (u.id === 'bonus' ? '积累' : '第 ' + u.no + ' 关') + '</span>' +
+      '<span class="learn-banner-main"><b>' + esc(u.name) + '</b><small>' + esc(u.lessons) + '</small></span>' +
+    '</div>' +
+    '<p class="learn-tip">墨墨说：先花 3 分钟读一读知识点，再去闯关，错题会少很多。卡片点一下就能展开。</p>' +
+    '<div class="kp-list">' + list + '</div>' +
+    '<div class="learn-cta">' +
+      '<button type="button" class="btn primary big" data-act="start-unit" data-id="' + u.id + '">' + (u.id === 'bonus' ? '去闯积累宝库' : '我读懂了，去闯第 ' + u.no + ' 关') + ' →</button>' +
+    '</div>';
+}
+function openLearn(unitId){
+  if(unitId && UNIT_MAP[unitId]) learnUnit = unitId;
+  if(!learnUnit || !UNIT_MAP[learnUnit]) learnUnit = getNextUnit().id;
+  session = null;
+  lastResult = null;
+  view = 'learn';
+  closeParent();
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function openKpModal(kpId){
+  var kp = KP_MAP[kpId];
+  if(!kp) return;
+  var u = UNIT_MAP[kp.unit];
+  var root = document.getElementById('modal-root');
+  root.innerHTML = '<div class="modal-mask" data-act="close-kp-mask">' +
+    '<div class="modal kp-modal" role="dialog" aria-modal="true" aria-label="知识点讲解">' +
+      '<div class="modal-head"><h2>知识点讲解</h2><button type="button" class="close-btn" data-act="close-kp" aria-label="关闭">×</button></div>' +
+      '<div class="kp-from"><span class="kp-from-dot" style="background:' + u.accent + '" aria-hidden="true"></span>' + esc(shortUnitLabel(u)) + '</div>' +
+      kpTagHTML(kp) +
+      '<h3 class="kp-modal-title">' + esc(kp.title) + '</h3>' +
+      '<p class="kp-modal-lead">' + esc(kp.lead) + '</p>' +
+      kpItemsHTML(kp) +
+      '<div class="modal-foot"><span class="kp-modal-foot-note">读完再回去做题，印象更深！</span><button type="button" class="btn sm primary" data-act="close-kp">我懂了</button></div>' +
+    '</div>' +
+  '</div>';
+  document.body.style.overflow = 'hidden';
+  var btn = root.querySelector('.close-btn');
+  if(btn) btn.focus();
+}
+
+/* ============================================================
+   家长看板
+   ============================================================ */
+function openParent(){
+  var t = getTotals();
+  var rows = UNITS.map(function(u){
+    var st = getStat(u.id);
+    return '<tr>' +
+      '<td>' + esc(u.id === 'bonus' ? '积累宝库' : '第' + u.no + '关 ' + u.name) + '</td>' +
+      '<td>' + (st.plays > 0 ? st.bestScore + ' 分' : '—') + '</td>' +
+      '<td>' + st.bestStars + ' / 3</td>' +
+      '<td>' + st.plays + ' 次</td>' +
+    '</tr>';
+  }).join('');
+  var html = '<div class="modal-mask" data-act="close-parent-mask">' +
+    '<div class="modal" role="dialog" aria-modal="true" aria-label="家长看板">' +
+      '<div class="modal-head"><h2>家长看板</h2><button type="button" class="close-btn" data-act="close-parent" aria-label="关闭">×</button></div>' +
+      '<div class="metrics">' +
+        '<div class="metric"><div class="m-num">' + t.stars + '<span style="font-size:13px;font-weight:600;color:var(--ink-2)"> / ' + (UNITS.length * 3) + '</span></div><div class="m-lab">收集星星</div></div>' +
+        '<div class="metric"><div class="m-num">' + t.completed + '<span style="font-size:13px;font-weight:600;color:var(--ink-2)"> / ' + UNITS.length + '</span></div><div class="m-lab">通关站点</div></div>' +
+        '<div class="metric"><div class="m-num">' + t.wrongCount + '</div><div class="m-lab">待练错题</div></div>' +
+        '<div class="metric"><div class="m-num">' + t.streak.best + '<span style="font-size:13px;font-weight:600;color:var(--ink-2)"> 天</span></div><div class="m-lab">最长连续</div></div>' +
+      '</div>' +
+      '<h3>各站情况</h3>' +
+      '<table class="p-table"><thead><tr><th>站点</th><th>最好成绩</th><th>星星</th><th>闯关次数</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<h3>给家长的使用建议</h3>' +
+      '<ul class="tips">' +
+        '<li><b>每天 10–15 分钟就够。</b>一次只闯一关，别把游戏变成“加量的作业”。</li>' +
+        '<li><b>先让孩子自己点，错了也别急着讲。</b>看解析、点“练错题”，比家长讲三遍记得牢。</li>' +
+        '<li><b>奖励用体验，不用钱。</b>比如多玩 20 分钟、周末选一部电影、去一次公园。别把“闯关”当交易的筹码。</li>' +
+        '<li><b>星星和分数只是参考。</b>真正要看的是：孩子愿不愿意主动打开，错题有没有变少。</li>' +
+        '<li><b>如果孩子连续几天都不愿碰，</b>别硬逼。换成您陪他玩一关，或者先挑他最喜欢的单元（比如古诗、成语）入手。</li>' +
+      '</ul>' +
+      '<div class="edition"><b>内容说明：</b>本题库按 2026 年春季启用的统编版（新教材）三年级下册整理：8 个单元、27 篇课文，另加“积累宝库”10 题，共 90 题。如果孩子手上课本是旧版（含《陶罐和铁罐》《花钟》《宇宙的另一边》《剃头大师》《方帽子店》等课文），请告诉制作人，可以换成旧版题库。<br><b>隐私：</b>本页完全在浏览器本地运行，不联网、不收集任何信息；进度只保存在这台设备的浏览器里，清除浏览器数据或换设备会丢失。</div>' +
+      '<div class="modal-foot">' +
+        '<span style="font-size:12px;color:var(--ink-2)">当前称号：' + getRank(t.score).name + ' · 累计最好成绩 ' + t.score + ' 分</span>' +
+        '<button type="button" class="reset-btn" data-act="reset-progress">清空全部进度</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+  var root = document.getElementById('modal-root');
+  root.innerHTML = html;
+  document.body.style.overflow = 'hidden';
+  var closeBtn = root.querySelector('.close-btn');
+  if(closeBtn) closeBtn.focus();
+}
+function closeParent(){
+  var root = document.getElementById('modal-root');
+  if(root) root.innerHTML = '';
+  document.body.style.overflow = '';
+}
+function resetProgress(){
+  if(!window.confirm('确定要清空所有星星、印章和错题本吗？清空后无法恢复。')) return;
+  if(!window.confirm('再确认一次：真的要全部清空吗？')) return;
+  state = defaultState();
+  saveState();
+  closeParent();
+  goHome();
+}
+
+/* ============================================================
+   渲染 & 事件
+   ============================================================ */
+function renderQuiz(scrollFeedback){
+  var app = document.getElementById('app');
+  app.innerHTML = quizHTML();
+  if(scrollFeedback){
+    var fb = app.querySelector('.fb');
+    if(fb){
+      try{ fb.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){ try{ fb.scrollIntoView(false); }catch(e2){} }
+    }
+  }
+}
+function render(){
+  var app = document.getElementById('app');
+  if(view === 'home'){ app.innerHTML = homeHTML(); }
+  else if(view === 'quiz'){ app.innerHTML = quizHTML(); }
+  else if(view === 'result'){
+    app.innerHTML = resultHTML();
+    var r = lastResult;
+    if(r && ((r.mode === 'level' && r.stars >= 2) || (r.mode === 'review' && r.remaining === 0))) launchConfetti();
+  }
+  else if(view === 'review'){ app.innerHTML = reviewHTML(); }
+  else if(view === 'learn'){ app.innerHTML = learnHTML(); }
+}
+function goHome(){
+  session = null;
+  lastResult = null;
+  view = 'home';
+  closeParent();
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if(!el) return;
+  var act = el.getAttribute('data-act');
+
+  if(act === 'close-parent-mask'){
+    if(e.target === el) closeParent();
+    return;
+  }
+  if(act === 'close-kp-mask'){
+    if(e.target === el) closeParent();
+    return;
+  }
+
+  initAudio();
+
+  if(act === 'start-unit'){
+    sfx('click');
+    startUnit(el.getAttribute('data-id'));
+    return;
+  }
+  if(act === 'open-learn'){
+    sfx('click');
+    openLearn(el.getAttribute('data-id'));
+    return;
+  }
+  if(act === 'learn-unit'){
+    var lid = el.getAttribute('data-id');
+    if(lid && UNIT_MAP[lid]) learnUnit = lid;
+    sfx('click');
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return;
+  }
+  if(act === 'open-kp'){
+    sfx('click');
+    openKpModal(el.getAttribute('data-kp'));
+    return;
+  }
+  if(act === 'close-kp'){
+    sfx('click');
+    closeParent();
+    return;
+  }
+  if(act === 'open-review'){
+    sfx('click');
+    session = null;
+    view = 'review';
+    render();
+    try{ window.scrollTo(0, 0); }catch(e){}
+    return;
+  }
+  if(act === 'review'){
+    sfx('click');
+    startReview(state.wrong.slice(), '错题小本本');
+    return;
+  }
+  if(act === 'practice-wrong'){
+    if(!lastResult || !lastResult.wrongIds) return;
+    sfx('click');
+    startReview(lastResult.wrongIds.slice(), '错题重练');
+    return;
+  }
+  if(act === 'retry'){
+    if(!lastResult) return;
+    sfx('click');
+    startUnit(lastResult.unitId);
+    return;
+  }
+  if(act === 'home'){
+    sfx('click');
+    goHome();
+    return;
+  }
+  if(act === 'quit'){
+    if(session && !session.finished && (session.idx > 0 || session.locked || session.picked.length > 0)){
+      if(!window.confirm('要离开这一关吗？这次没做完的进度不会保存哦。')) return;
+    }
+    sfx('click');
+    goHome();
+    return;
+  }
+  if(act === 'toggle-sound'){
+    state.sound = !state.sound;
+    saveState();
+    if(state.sound) sfx('click');
+    if(view === 'home') render(); else if(view === 'quiz') renderQuiz();
+    return;
+  }
+  if(act === 'answer'){
+    submitAnswer(Number(el.getAttribute('data-i')));
+    return;
+  }
+  if(act === 'next'){
+    sfx('click');
+    nextQuestion();
+    return;
+  }
+  if(act === 'pick'){
+    var s = session;
+    if(!s || s.finished || s.locked) return;
+    var q = s.queue[s.idx];
+    var idx = Number(el.getAttribute('data-i'));
+    if(isNaN(idx) || idx < 0 || idx >= q.pool.length) return;
+    if(s.picked.indexOf(idx) !== -1) return;
+    if(s.picked.length >= q.lines.length) return;
+    s.picked.push(idx);
+    sfx('click');
+    renderQuiz();
+    return;
+  }
+  if(act === 'unpick'){
+    var s2 = session;
+    if(!s2 || s2.finished || s2.locked) return;
+    var pos = Number(el.getAttribute('data-i'));
+    if(isNaN(pos) || pos < 0 || pos >= s2.picked.length) return;
+    s2.picked.splice(pos, 1);
+    sfx('click');
+    renderQuiz();
+    return;
+  }
+  if(act === 'order-clear'){
+    var s3 = session;
+    if(!s3 || s3.finished || s3.locked) return;
+    s3.picked = [];
+    sfx('click');
+    renderQuiz();
+    return;
+  }
+  if(act === 'order-check'){
+    checkOrder();
+    return;
+  }
+  if(act === 'parent'){
+    sfx('click');
+    openParent();
+    return;
+  }
+  if(act === 'close-parent'){
+    sfx('click');
+    closeParent();
+    return;
+  }
+  if(act === 'reset-progress'){
+    resetProgress();
+    return;
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var root = document.getElementById('modal-root');
+    if(root && root.innerHTML){ closeParent(); }
+  }
+});
+
+render();
+
+})();
+</script>
+</body>
+</html>
